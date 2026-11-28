@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.2.0a1](https://github.com/TigreGotico/silabificador/tree/2.2.0a1) (2026-11-28)
+
+[Full Changelog](https://github.com/TigreGotico/silabificador/compare/2.1.16a5...2.2.0a1)
+
+**Merged pull requests:**
+
+- feat: the orthography2ipa IR fragment of the syllable tables, with a parity test [\#81](https://github.com/TigreGotico/silabificador/pull/81) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [2.1.16a5](https://github.com/TigreGotico/silabificador/tree/2.1.16a5) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/silabificador/compare/2.1.16a4...2.1.16a5)
