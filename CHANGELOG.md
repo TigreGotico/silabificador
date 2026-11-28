@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.1.16a5](https://github.com/TigreGotico/silabificador/tree/2.1.16a5) (2026-11-28)
+
+[Full Changelog](https://github.com/TigreGotico/silabificador/compare/2.1.16a4...2.1.16a5)
+
+**Merged pull requests:**
+
+- ci: check the docs standard on each pull request [\#79](https://github.com/TigreGotico/silabificador/pull/79) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [2.1.16a4](https://github.com/TigreGotico/silabificador/tree/2.1.16a4) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/silabificador/compare/2.1.16a3...2.1.16a4)
