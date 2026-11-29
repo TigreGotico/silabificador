@@ -16,9 +16,11 @@ Rules, in order of application:
     A close vowel bearing an accent is a nucleus, never a glide. This is what
     the accent is *for*: it is the only thing that distinguishes ``pais``
     (parents, one syllable) from ``país`` (country, two). The accented vowel
-    takes no offglide either: AO90 Base X 1 accents a tonic ``i``/``u`` "em
-    hiato com a vogal ou ditongo anterior", so an accented ``í``/``ú`` is the
-    whole nucleus and the next vowel starts a syllable: ble.ní.i.das, ba.ní.u.a.
+    takes no offglide either. AO90 Base X 1.º accents a tonic ``i``/``u``
+    "quando antecedidas de uma vogal com que não formam ditongo", and a
+    falling diphthong never carries the accent on its first vowel, so a
+    written ``í``/``ú`` is the whole nucleus and the next vowel starts a
+    syllable. Infopédia splits ble.ní.i.das and ba.ní.u.a.
 
 ``PRE-PALATAL``
     A close vowel before ``nh`` reverts to a nucleus: ra.i.nha, mo.i.nho,
