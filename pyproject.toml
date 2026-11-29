@@ -20,7 +20,7 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-test = ["pytest", "orthography2ipa>=7.136.3a2"]
+test = ["pytest", "orthography2ipa>=7.137.7a2"]
 benchmark = ["pandas", "pyarrow", "huggingface_hub"]
 
 [project.urls]
