@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.2.0a2](https://github.com/TigreGotico/silabificador/tree/2.2.0a2) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/silabificador/compare/2.2.0a1...2.2.0a2)
+
+**Merged pull requests:**
+
+- test: the hyphen apostrophe split passes with orthography2ipa 7.137.7a2 [\#85](https://github.com/TigreGotico/silabificador/pull/85) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [2.2.0a1](https://github.com/TigreGotico/silabificador/tree/2.2.0a1) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/silabificador/compare/2.1.16a5...2.2.0a1)
