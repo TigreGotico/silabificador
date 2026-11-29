@@ -36,6 +36,5 @@ def test_an_iu_word_differs_because_its_rule_is_unsupported(word):
     assert IR.syllables(word) != syllabify(word)
 
 
-@pytest.mark.xfail(strict=True, reason="orthography2ipa S5 splitter attaches d' to the syllable before the hyphen")
 def test_an_apostrophe_after_a_hyphen_starts_the_syllable():
     assert IR.syllables("olho-d'água") == syllabify("olho-d'água") == ["o", "lho-", "d'á", "gua"]
