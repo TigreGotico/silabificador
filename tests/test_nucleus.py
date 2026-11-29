@@ -244,3 +244,20 @@ def test_ao_inside_a_word_stays_a_hiatus(word, expected):
     # apostrophe does not end a word (parser._assemble), so d'aos is not the
     # free word aos; daos and d'aos test that boundary only.
     assert syllabify(word) == expected
+
+
+@pytest.mark.parametrize("word,expected", [
+    ("bleníidas", ["ble", "ní", "i", "das"]),
+    ("ciconíidas", ["ci", "co", "ní", "i", "das"]),
+    ("dafníidas", ["daf", "ní", "i", "das"]),
+    ("didelfíidas", ["di", "del", "fí", "i", "das"]),
+    ("laníidas", ["la", "ní", "i", "das"]),
+    ("litobíidas", ["li", "to", "bí", "i", "das"]),
+    ("tarsíidas", ["tar", "sí", "i", "das"]),
+    ("asteríida", ["as", "te", "rí", "i", "da"]),
+    ("baníua", ["ba", "ní", "u", "a"]),
+    ("baníuas", ["ba", "ní", "u", "as"]),
+])
+def test_an_accented_close_vowel_takes_no_offglide(word, expected):
+    # ACCENT, as nucleus. Infopédia splits; AO90 Base X 1.
+    assert syllabify(word) == expected
