@@ -15,7 +15,12 @@ Rules, in order of application:
 ``ACCENT``
     A close vowel bearing an accent is a nucleus, never a glide. This is what
     the accent is *for*: it is the only thing that distinguishes ``pais``
-    (parents, one syllable) from ``país`` (country, two).
+    (parents, one syllable) from ``país`` (country, two). The accented vowel
+    takes no offglide either. AO90 Base X 1.º accents a tonic ``i``/``u``
+    "quando antecedidas de uma vogal com que não formam ditongo", and a
+    falling diphthong never carries the accent on its first vowel, so a
+    written ``í``/``ú`` is the whole nucleus and the next vowel starts a
+    syllable. Infopédia splits ble.ní.i.das and ba.ní.u.a.
 
 ``PRE-PALATAL``
     A close vowel before ``nh`` reverts to a nucleus: ra.i.nha, mo.i.nho,
@@ -150,6 +155,8 @@ def resolve(units: Sequence[Grapheme], start: int, end: int) -> List[Group]:
                 group.append(i + 1)  # CONTRACTION-AO: ao, aos
             elif glide not in GLIDE_CAPABLE or glide in STRESS_MARKED:
                 pass  # ACCENT / no mid or low glides: pa.ís, co.e.lho, su.a
+            elif nucleus in "íú":
+                pass  # ACCENT, as nucleus: ble.ní.i.das, ba.ní.u.a
             elif glide == nucleus:
                 pass  # IDENTICAL-VOWELS: xi.i.ta, va.di.i.ce
             elif is_last and _closes_syllable(units, end) in HIATUS_CODAS:
