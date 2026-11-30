@@ -104,3 +104,25 @@ def test_every_listed_stem_row_parses_cites_its_base_and_spells_its_stem():
             starts.add(offset)
             offset += len(unit)
         assert set(LISTED_STEMS[row["stem"]]) <= starts, row
+
+
+@pytest.mark.parametrize("word, expected", [
+    ("imbuia", "im.bui.a"),
+    ("imbuias", "im.bui.as"),
+])
+def test_an_unaccented_i_before_a_vowel_is_no_seam(word, expected):
+    assert ".".join(syllabify(word)) == expected
+
+
+@pytest.mark.parametrize("word, expected", [
+    ("imbuído", "im.bu.í.do"),
+    ("imbuía", "im.bu.í.a"),
+    ("imbuímos", "im.bu.í.mos"),
+    ("distribuidor", "dis.tri.bu.i.dor"),
+    ("destruição", "des.tru.i.ção"),
+    ("ajuizar", "a.ju.i.zar"),
+    ("ijuiense", "i.ju.i.en.se"),
+    ("trujuiana", "tru.ju.i.a.na"),
+])
+def test_a_seam_before_a_consonant_or_an_accented_i_stays_a_hiatus(word, expected):
+    assert ".".join(syllabify(word)) == expected
