@@ -126,3 +126,30 @@ def test_an_unaccented_i_before_a_vowel_is_no_seam(word, expected):
 ])
 def test_a_seam_before_a_consonant_or_an_accented_i_stays_a_hiatus(word, expected):
     assert ".".join(syllabify(word)) == expected
+
+
+@pytest.mark.parametrize("word, expected", [
+    ("afluimento", "a.flu.i.men.to"),
+    ("aluição", "a.lu.i.ção"),
+    ("influidor", "in.flu.i.dor"),
+    ("intuição", "in.tu.i.ção"),
+    ("intuitivo", "in.tu.i.ti.vo"),
+    ("puidouro", "pu.i.dou.ro"),
+])
+def test_a_deverbal_suffix_after_the_stem_vowel_is_a_hiatus(word, expected):
+    assert ".".join(syllabify(word)) == expected
+
+
+@pytest.mark.parametrize("word, expected", [
+    ("cuidado", "cui.da.do"),
+    ("fluido", "flui.do"),
+    ("cuidador", "cui.da.dor"),
+    ("doideira", "doi.dei.ra"),
+    ("traidor", "trai.dor"),
+    ("decaimento", "de.cai.men.to"),
+    ("foição", "foi.ção"),
+    ("puimento", "pui.men.to"),
+    ("circuição", "cir.cui.ção"),
+])
+def test_a_root_diphthong_without_a_deverbal_suffix_stays(word, expected):
+    assert ".".join(syllabify(word)) == expected

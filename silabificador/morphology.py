@@ -157,6 +157,23 @@ _PLAIN_VOWELS = "aeiouãõâêô"
 
 _UO_IDADE = re.compile(r"(?<=[^gq]u)idades?$")
 
+#: Deverbal suffixes that open with ``i`` after the ``u`` of a verb in -uir:
+#: a.flu.i.men.to (*afluir*), in.flu.i.dor (*influir*), in.tu.i.ção (*intuir*).
+#: AO90 Base VIII 2 b) writes that in the derivatives of the -uir type "as
+#: vogais grafadas *u* e *i* se separem: *fluídico,fluidez* (*u-i*)", and
+#: Base XX 4 divides "*flu-idez*" and "*flu-iu*". The suffix is anchored at the
+#: end of the word, so a root diphthong such as *cuidado* or *fluido* keeps its
+#: ``ui``. After ``g`` or ``q`` the ``u`` is part of the onset: ar.gui.ção.
+_DEVERBAL_SEAM = re.compile(
+    r"(?<=[^gq]u)i(?:mentos?|ç(?:ão|ões)|dor(?:a|es|as)?|delas?"
+    r"|diç[oa]s?|douros?|tiv[oa]s?)$")
+
+#: Words that end like a -uir seam but have none: *circuição* comes from
+#: *circuito*, not from a verb, and Infopédia writes cir.cui.ção. *puimento*
+#: comes from *puir*, yet Infopédia writes pui.men.to beside pu.i.dou.ro, so no
+#: rule separates it from its family.
+_DIPHTHONG_KEPT = frozenset({"puimento", "circuição"})
+
 
 def _prefix_boundary(word: str) -> int:
     """Character offset of a prefix boundary, or 0 for none."""
@@ -171,7 +188,8 @@ def _prefix_boundary(word: str) -> int:
 
 def _seam_boundary(word: str) -> int:
     """Character offset of a stem/suffix seam that forces a hiatus, or 0."""
-    suffix = _UO_IDADE.search(word)
+    suffix = _UO_IDADE.search(word) or (
+        word not in _DIPHTHONG_KEPT and _DEVERBAL_SEAM.search(word))
     if suffix:
         return suffix.start()
     for stem in VOWEL_FINAL_STEMS:
