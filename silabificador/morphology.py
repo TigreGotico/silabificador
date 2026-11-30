@@ -159,14 +159,21 @@ _UO_IDADE = re.compile(r"(?<=[^gq]u)idades?$")
 
 #: Deverbal suffixes that open with ``i`` after the ``u`` of a verb in -uir:
 #: a.flu.i.men.to (*afluir*), in.flu.i.dor (*influir*), in.tu.i.ção (*intuir*).
-#: AO90 Base VIII 2 b) writes that in the derivatives of the -uir type "as
-#: vogais grafadas *u* e *i* se separem: *fluídico,fluidez* (*u-i*)", and
-#: Base XX 4 divides "*flu-idez*" and "*flu-iu*". The suffix is anchored at the
-#: end of the word, so a root diphthong such as *cuidado* or *fluido* keeps its
-#: ``ui``. After ``g`` or ``q`` the ``u`` is part of the onset: ar.gui.ção.
+#: AO90 Base VIII 2 b) writes that in derivatives of words with a Latin ``ui``
+#: such as *fluido* and *gratuito* "as vogais grafadas *u* e *i* se separem:
+#: *fluídico,fluidez* (*u-i*)", and Base XX 4 divides "*flu-idez*" and
+#: "*flu-iu*". The suffix is anchored at the end of the word, so a root
+#: diphthong such as *cuidado* or *fluido* keeps its ``ui``. After ``g`` or
+#: ``q`` the ``u`` is part of the onset: ar.gui.ção.
+#:
+#: After the ``a`` or ``o`` of a verb in -air or -oer only -mento splits:
+#: Priberam prints de·ca·i·men·to and ca·i·men·to, Michaelis de·po·i·men·to,
+#: and AO90 Base XIV 1.º lists *depoimento* among words where an unstressed
+#: ``i`` follows "uma vogal da sílaba anterior". The same dictionaries print
+#: trai·dor and trai·ção, so -dor and -ção keep the diphthong there.
 _DEVERBAL_SEAM = re.compile(
     r"(?<=[^gq]u)i(?:mentos?|ç(?:ão|ões)|dor(?:a|es|as)?|delas?"
-    r"|diç[oa]s?|douros?|tiv[oa]s?)$")
+    r"|diç[oa]s?|douros?|tiv[oa]s?)$|(?<=[^gq][ao])imentos?$")
 
 #: Words that end like a -uir seam but have none: *circuição* comes from
 #: *circuito*, not from a verb, and Infopédia writes cir.cui.ção. *puimento*
