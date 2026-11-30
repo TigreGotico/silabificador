@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.2.4a1](https://github.com/TigreGotico/silabificador/tree/2.2.4a1) (2026-11-30)
+
+[Full Changelog](https://github.com/TigreGotico/silabificador/compare/2.2.3a1...2.2.4a1)
+
+**Merged pull requests:**
+
+- fix: an -air or -oer noun in -mento splits the vowel before i [\#92](https://github.com/TigreGotico/silabificador/pull/92) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [2.2.3a1](https://github.com/TigreGotico/silabificador/tree/2.2.3a1) (2026-11-30)
 
 [Full Changelog](https://github.com/TigreGotico/silabificador/compare/2.2.2a2...2.2.3a1)
