@@ -1,12 +1,19 @@
 # Changelog
 
+## [2.2.3a1](https://github.com/TigreGotico/silabificador/tree/2.2.3a1) (2026-11-30)
+
+[Full Changelog](https://github.com/TigreGotico/silabificador/compare/2.2.2a2...2.2.3a1)
+
+**Merged pull requests:**
+
+- fix: split a deverbal i suffix from the verb stem vowel as a hiatus [\#91](https://github.com/TigreGotico/silabificador/pull/91) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [2.2.2a2](https://github.com/TigreGotico/silabificador/tree/2.2.2a2) (2026-11-30)
 
 [Full Changelog](https://github.com/TigreGotico/silabificador/compare/2.2.2a1...2.2.2a2)
 
 **Merged pull requests:**
 
-- fix: split a deverbal i suffix from the verb stem vowel as a hiatus [\#91](https://github.com/TigreGotico/silabificador/pull/91) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - docs: drop the unsourced claim that gold sources are edited by people [\#90](https://github.com/TigreGotico/silabificador/pull/90) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [2.2.2a1](https://github.com/TigreGotico/silabificador/tree/2.2.2a1) (2026-11-30)
