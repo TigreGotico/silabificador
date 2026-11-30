@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.2.2a1](https://github.com/TigreGotico/silabificador/tree/2.2.2a1) (2026-11-30)
+
+[Full Changelog](https://github.com/TigreGotico/silabificador/compare/2.2.1a1...2.2.2a1)
+
+**Merged pull requests:**
+
+- fix: the noun imbuia keeps its diphthong [\#88](https://github.com/TigreGotico/silabificador/pull/88) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [2.2.1a1](https://github.com/TigreGotico/silabificador/tree/2.2.1a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/silabificador/compare/2.2.0a2...2.2.1a1)
