@@ -119,6 +119,11 @@ _PREFIXES_LONGEST_FIRST = sorted(LATINATE_PREFIX_STEMS, key=len, reverse=True)
 #: (*juízo*), abs.tra.i.men.to (*abstrair*). Contrast *cuidado*, which has no
 #: seam and keeps its diphthong.
 #:
+#: Before a vowel the seam ``i`` is tonic, and AO90 Base X 1.º accents a tonic
+#: ``i`` "quando antecedidas de uma vogal com que não formam ditongo": imbuía,
+#: possuía. An unaccented ``i`` before a vowel is no seam, so the noun *imbuia*
+#: keeps its diphthong: im.bui.a (Priberam; VOP gives im.bu.i.a for Brazil).
+#:
 #: Matched anywhere in the word, so a prefixed derivative is covered for free:
 #: *redistribuidor* needs no entry of its own.
 #:
@@ -148,6 +153,8 @@ VOWEL_FINAL_STEMS = (
 #: base and keeps its ``u``, so the ``ui`` is two nuclei, as AO90 Base XX 4
 #: divides "flu-idez". A ``u`` after ``g`` or ``q`` is part of the onset and
 #: never a nucleus (AO90 Base XX 5), so con.ti.gui.da.de is not touched.
+_PLAIN_VOWELS = "aeiouãõâêô"
+
 _UO_IDADE = re.compile(r"(?<=[^gq]u)idades?$")
 
 
@@ -172,7 +179,10 @@ def _seam_boundary(word: str) -> int:
         if start < 0:
             continue
         end = start + len(stem)
-        if word.startswith("i", end) and len(word) > end + 1:
+        after = word[end + 1:end + 2]
+        if word.startswith("i", end) and after and after not in _PLAIN_VOWELS:
+            return end
+        if word.startswith("í", end):
             return end
     return 0
 
