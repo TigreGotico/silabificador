@@ -16,13 +16,13 @@ class Syllabifier:
     """
 
     def syllabify(self, word: str) -> List[str]:
-        """Split a Portuguese word into syllable strings; see :func:`silabificador.syllabify`."""
+        """See :func:`silabificador.syllabify`."""
         return syllabify(word)
 
     def analyze(self, word: str) -> List[Syllable]:
-        """One :class:`Syllable` per syllable, with the stressed one marked; see :func:`silabificador.analyze`."""
+        """See :func:`silabificador.analyze`."""
         return analyze(word)
 
     def stressed_index(self, word: str) -> int:
-        """Index of the syllable carrying the word's primary stress; see :func:`silabificador.stressed_index`."""
+        """See :func:`silabificador.stressed_index`."""
         return stressed_index(word)
