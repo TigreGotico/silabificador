@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.2.4a2](https://github.com/TigreGotico/silabificador/tree/2.2.4a2) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/silabificador/compare/2.2.4a1...2.2.4a2)
+
+**Merged pull requests:**
+
+- refactor: simplify core [\#96](https://github.com/TigreGotico/silabificador/pull/96) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [2.2.4a1](https://github.com/TigreGotico/silabificador/tree/2.2.4a1) (2026-11-30)
 
 [Full Changelog](https://github.com/TigreGotico/silabificador/compare/2.2.3a1...2.2.4a1)
