@@ -58,7 +58,4 @@ def stressed_index(word: str) -> int:
 
     An empty word has no syllable, and returns ``0``.
     """
-    for index, syllable in enumerate(analyze(word)):
-        if syllable.stressed:
-            return index
-    return 0
+    return next((index for index, syllable in enumerate(analyze(word)) if syllable.stressed), 0)

@@ -129,8 +129,7 @@ def _closes_syllable(units: Sequence[Grapheme], run_end: int) -> str:
     if following is not None and following.text == units[first].text:
         return ""
 
-    is_coda = following is None or not following.is_vowel
-    return units[first].text if is_coda else ""
+    return units[first].text if following is None or not following.is_vowel else ""
 
 
 def resolve(units: Sequence[Grapheme], start: int, end: int) -> List[Group]:
