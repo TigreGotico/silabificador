@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.2.4a3](https://github.com/TigreGotico/silabificador/tree/2.2.4a3) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/silabificador/compare/2.2.4a2...2.2.4a3)
+
+**Merged pull requests:**
+
+- test: strict xfails for IR parity and final-consonant stress [\#99](https://github.com/TigreGotico/silabificador/pull/99) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [2.2.4a2](https://github.com/TigreGotico/silabificador/tree/2.2.4a2) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/silabificador/compare/2.2.4a1...2.2.4a2)
