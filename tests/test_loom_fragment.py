@@ -18,8 +18,8 @@ import loom_fragment  # noqa: E402
 
 IR = Interpreter(layout.encode(build_ir("pt-PT", fragments=[loom_fragment.fragment()])))
 
-# The rules STRESSED-IU-UI and UNSTRESSED-IU are in the fragment's `unsupported` list:
-# no fragment part expresses them. These are the agreement-gold words they decide.
+# The hiatus rules STRESSED-IU-UI and UNSTRESSED-IU are in the fragment's `unsupported` list.
+# no fragment part expresses them. These are the agreement-gold words they decide, plus three more.
 IU_WORDS = """abiulense amiudadamente amiudar aziumar biunívoco ciumeira ciumento diuturnidade
 diuturno enciumado enciumar enviuvar esmiudar esmiuçamento esmiuçar iuane iucatã iugoslavo
 mediunicamente mediunidade miudamente miudeza miuçalha poliuretano poliuria tiufado vinícius
@@ -31,9 +31,20 @@ def test_the_ir_splits_every_sample_word_as_syllabify():
     assert [w for w in words if IR.syllables(w) != syllabify(w)] == []
 
 
-@pytest.mark.parametrize("word", IU_WORDS)
-def test_an_iu_word_differs_because_its_rule_is_unsupported(word):
-    assert IR.syllables(word) != syllabify(word)
+@pytest.mark.parametrize(
+    "word",
+    [
+        pytest.param(
+            w,
+            marks=pytest.mark.xfail(
+                strict=True, raises=AssertionError, reason="issue 97: IR fragment lacks the hiatus rules"
+            ),
+        )
+        for w in IU_WORDS + ["decaimento", "intuição", "imbuia"]
+    ],
+)
+def test_the_ir_splits_a_hiatus_word_as_syllabify(word):
+    assert IR.syllables(word) == syllabify(word)
 
 
 def test_an_apostrophe_after_a_hyphen_starts_the_syllable():
