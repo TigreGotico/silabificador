@@ -11,6 +11,12 @@ see: `docs/quickstart.md`, `docs/advanced.md`
 This page lists everything importable from `silabificador`. Signatures and
 return shapes match the implementation exactly.
 
+Every function gives the written division of a word. A pt-PT phonetic
+transcription can have one syllable fewer, where a post-tonic or pretonic
+*i*, *e* or *u* before a vowel is a glide: `syllabify("rádio")` gives
+`['rá', 'di', 'o']`, and the transcription can have two syllables. Stress
+placement counts the written syllables.
+
 ## `syllabify`
 
 ```python
@@ -88,6 +94,9 @@ stressed_index(word: str) -> int
 Returns the index of the syllable that carries the primary stress, or `0` for
 an empty word.
 
+The index counts written syllables, as `syllabify` gives them. In `rádio` it is `0`
+(`RÁ.di.o`), whatever the phonetic syllable count is.
+
 ```python
 from silabificador import stressed_index
 
@@ -104,7 +113,8 @@ from silabificador import stressed_indices
 stressed_indices(word: str) -> tuple[int, ...]
 ```
 
-Returns the index of every stressed syllable, the primary first. An ordinary
+Returns the index of every stressed syllable, the primary first. Every index
+counts written syllables. An ordinary
 word has one. A -zinho or -zito diminutive is a prosodic word of its own: the
 primary stress is on the suffix, and the stressed syllable of the base comes
 second. The base is the word without the suffix, with a final *n* read as *m*

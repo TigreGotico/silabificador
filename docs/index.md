@@ -17,6 +17,7 @@ Read the pages in this order:
 3. [Advanced](advanced.md): the layers of the engine, the rules, and the known limits.
 4. [Gold sets and method](gold.md): the five sources behind the gold, how a split is scored, and how to reproduce the scoreboard.
 5. [Accuracy](accuracy.md): the scores against each gold set, written by the benchmark.
+6. [Stress export](stress_export.md): how the stress rules map onto the IR keys of orthography2ipa, and which rules no key can express.
 
 The runnable scripts are in [examples/](../examples/).
 
