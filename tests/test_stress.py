@@ -395,16 +395,24 @@ def test_unmarking_suffix_takes_primary(word, expected):
 
 @pytest.mark.parametrize("word,expected", [
     ("cristãmente", (2, 1)),
-    ("vãmente", (1, 0)),
+    ("rapidamente", (3, 0)),
+    ("apaticamente", (4, 1)),
+    ("invencivelmente", (4, 2)),
+    ("facilmente", (2, 0)),
+    ("felizmente", (2, 1)),
+    ("somente", (1, 0)),
     ("lentamente", (2, 0)),
     ("órfãzinha", (2, 0)),
     ("alemãzinha", (3, 2)),
     ("bênçãozinha", (2, 0)),
+    ("semente", (1,)),
+    ("demente", (1,)),
+    ("clemente", (1,)),
+    ("veemente", (2,)),
+    ("dormente", (1,)),
+    ("aumente", (1,)),
+    ("comente", (1,)),
+    ("alimente", (2,)),
 ])
-def test_mente_and_marked_base_second_stress(word, expected):
+def test_second_stress_of_mente_and_diminutives(word, expected):
     assert stressed_indices(word) == expected
-
-
-@pytest.mark.xfail(strict=True, reason="rápida lost its accent in rapidamente; no lexicon of bases")
-def test_mente_accent_lost_base_second_stress():
-    assert stressed_indices("rapidamente") == (3, 0)

@@ -119,6 +119,12 @@ ACCENTED_BASES = _BASES["accent"]
 Z_FINAL = frozenset(_BASES["z_final"])
 NOUN_STEMS = frozenset(_BASES["noun_stems"])
 
+#: -mente adverb -> its adjective, with the accent the adverb lost (rapidamente ->
+#: rápida). Built by ``scripts/build_mente_bases.py``.
+MENTE_BASES = json.loads(
+    resources.files(__package__).joinpath("data", "mente_bases.json").read_text(encoding="utf-8")
+)
+
 #: The pre-1990 grave, which marked secondary stress: sòmente, cafèzinho. ``à``
 #: is excluded: it is crasis, and it is unstressed.
 SECONDARY_ACCENTS = frozenset("èìòù")
