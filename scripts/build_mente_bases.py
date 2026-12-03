@@ -13,6 +13,13 @@ are kept, because the adverb keeps them (cristãmente, from cristã). When two w
 the accented one wins for stems in -ia, -ica, -ida, -il and -vel (pública, not the verb
 publica; sábia, not sabiá) and the plain one wins otherwise.
 
+The feminine forms that the list may lack are built from list words: -o to -a,
+-or and -u and -ol to +a, -ão to -ã (são, sã), -ês to -esa. When no base is found, a stem in -a of five letters or more is
+its own base (designadamente, from designada): such a participle or adjective has
+no accent to recover, and the stress of the stem is the stress of its base. A
+hyphenated adverb takes the base of its last member after the same prefix
+(mal-educadamente, from mal-educada).
+
 Left out by construction:
 * a stem shorter than 4 letters (semente, demente, clemente, veemente), except the
   names in ``KEEP``;
@@ -31,13 +38,27 @@ PLAIN = str.maketrans("áéíóúâêôà", "aeiouaeoa")
 ACCENT_PREFERRED = ("ia", "ica", "ida", "il", "vel")
 #: somente is só + mente (AO1990 Base XIII 1), a stem too short for the rule. doidamente is from
 #: doida, not doída.
-KEEP = {"somente": "só", "doidamente": "doida"}
+KEEP = {"somente": "só", "doidamente": "doida", "boamente": "boa", "vãmente": "vã",
+        "sãmente": "sã", "comumente": "comum", "diametralmente": "diametral",
+        "vilmente": "vil", "unamente": "una", "piamente": "pia", "ocamente": "oca"}
 #: Words in -mente that are not adverbs, although their stem is a word.
-NOT_ADVERBS = frozenset("dormente premente".split())
+NOT_ADVERBS = frozenset(
+    "dormente premente deprimente fremente tremente temente intemente retremente inclemente "
+    "mormente mente batata-semente".split())
 
 
 def fold(word: str) -> str:
     return word.translate(PLAIN)
+
+
+def feminine(word: str) -> str:
+    if word.endswith("o"):
+        return word[:-1] + "a"
+    if word.endswith("ão"):
+        return word[:-2] + "ã"
+    if word.endswith("ês"):
+        return word[:-2] + "esa"
+    return word + "a" if word.endswith(("or", "u", "ol")) else ""
 
 
 def main(path: str) -> None:
@@ -48,16 +69,17 @@ def main(path: str) -> None:
     for word in words:
         if word.isalpha():
             by_fold.setdefault(fold(word), []).append(word)
-    for word in words:  # the feminine of an adjective in -o, which the list may lack
-        if word.isalpha() and word.endswith("o") and word[:-1] + "a" not in words:
-            by_fold.setdefault(fold(word[:-1] + "a"), []).append(word[:-1] + "a")
-    table, ambiguous, verbs, missing = {}, [], [], []
+    for word in words:  # the feminine of an adjective, which the list may lack
+        if word.isalpha() and (fem := feminine(word)) and fem not in words:
+            by_fold.setdefault(fold(fem), []).append(fem)
+    table, ambiguous, verbs, missing, fallback = dict(KEEP), [], [], [], []
     mente = sorted(w for w in words if w.isalpha() and w.endswith("mente"))
+    hyphenated = sorted(w for w in words if "-" in w and w.endswith("mente") and w not in NOT_ADVERBS)
     for word in mente:
         stem = word[:-5]
         if word in KEEP:
-            table[word] = KEEP[word]
-        elif word in NOT_ADVERBS or len(stem) < 4:
+            continue
+        if word in NOT_ADVERBS or len(stem) < 4:
             missing.append(word)
         elif word[:-1] + "ar" in words:
             verbs.append(word)
@@ -71,13 +93,27 @@ def main(path: str) -> None:
                 pick = accented if stem.endswith(ACCENT_PREFERRED) else plain
                 options = pick or options
             table[word] = options[0]
+        elif stem.endswith("a") and len(stem) >= 5:
+            table[word] = stem
+            fallback.append(word)
+        else:
+            missing.append(word)
+    for word in hyphenated:
+        head, _, last = word.rpartition("-")
+        stem = last[:-5]
+        if last in table:
+            table[word] = f"{head}-{table[last]}"
+        elif stem.endswith("a") and len(stem) >= 5:
+            table[word] = f"{head}-{stem}"
+            fallback.append(word)
         else:
             missing.append(word)
     OUT.write_text(json.dumps(dict(sorted(table.items())), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{len(words)} words, {len(mente)} in -mente in; {len(table)} out, {len(missing)} not in the table")
     print("ambiguous:", ambiguous)
     print("dropped as -mentar verb forms:", len(verbs), verbs[:40])
-    print("not in the table, examples:", missing[:20])
+    print("stem fallback:", len(fallback))
+    print("not in the table:", missing)
 
 
 if __name__ == "__main__":
