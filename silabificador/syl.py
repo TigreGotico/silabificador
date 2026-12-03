@@ -66,7 +66,9 @@ def stressed_indices(word: str) -> Tuple[int, ...]:
 
     An ordinary word has one. A -zinho or -zito diminutive is a prosodic word of
     its own: the primary stress is on the suffix, and the stress of the base
-    word, by the usual rules, comes second.
+    word, by the usual rules, comes second. So does a -mente adverb: the primary
+    is on *men*, and the base follows. The accent that the base lost (rápida ->
+    rapidamente) is not recovered.
 
         >>> stressed_indices("casa")          # CA.sa
         (0,)
@@ -74,11 +76,16 @@ def stressed_indices(word: str) -> Tuple[int, ...]:
         (1, 0)
         >>> stressed_indices("animalzinho")   # a.ni.MAL.ZI.nho
         (3, 2)
+        >>> stressed_indices("cristãmente")   # cris.tã.MEN.te
+        (2, 1)
     """
     cleaned = word.strip().lower()
     syllables = syllabify(cleaned)
     primary = stressed_index(cleaned)
-    base = _stress.diminutive_base(syllables, cleaned)
+    if _stress.is_mente(syllables, cleaned):
+        base = cleaned[:-len("mente")]
+    else:
+        base = _stress.diminutive_base(syllables, cleaned)
     if base is None:
         return (primary,)
     return primary, min(stressed_index(base), len(syllables) - 3)
