@@ -82,6 +82,8 @@ References
 from __future__ import annotations
 
 import dataclasses
+import json
+from importlib import resources
 from typing import List, Sequence, Set, Tuple
 
 from .graphemes import APOSTROPHES
@@ -110,6 +112,16 @@ OXYTONE_ENDINGS = (
 #: Inflections beat the single-letter endings above: an inflection does not move
 #: the stress. fa.lam, not fa.lám; jo.vens, not jo.véns.
 PAROXYTONE_ENDINGS = ("as", "es", "os", "am", "em", "ens")
+
+#: Loanwords that end in t, p, k or d and are stressed on the last syllable, from
+#: ``data/loanword_stress.json``. No source states a rule for them: each row is
+#: the stress of the Infopédia IPA, and the row names the dataset revision.
+LOANWORD_OXYTONES = frozenset(
+    row["word"]
+    for row in json.loads(
+        resources.files(__package__).joinpath("data", "loanword_stress.json").read_text(encoding="utf-8")
+    )
+)
 
 #: The clitic pronouns: Cunha & Cintra's "me, te, se, o, a, lhe, nos, vos, os,
 #: as, lhes e suas combinações: mo, to, lho"; the forms lo(s), la(s) that AO90
@@ -214,6 +226,9 @@ def _stressed_in(syllables: Sequence[str], word: str) -> int:
     for index in range(len(syllables) - 1, -1, -1):
         if not TILDE.isdisjoint(syllables[index]):
             return index  # 2. TILDE
+
+    if word.lower() in LOANWORD_OXYTONES:
+        return len(syllables) - 1
 
     if word.endswith(PAROXYTONE_ENDINGS):  # 3. ENDING
         return len(syllables) - 2
