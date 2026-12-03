@@ -343,3 +343,20 @@ def test_stressed_indices_and_the_primary_of_a_zinho_diminutive(word, syllables,
 ])
 def test_z_diminutive_base_stress(word, indices):
     assert stressed_indices(word) == indices
+
+
+@pytest.mark.parametrize("word,indices", [
+    ("arrozinho", (2, 1)),    # base arroz; arro is no word
+    ("ferozinho", (2, 1)),
+    ("velozinho", (2, 1)),
+    ("algozinho", (2, 1)),
+    ("cartazinha", (2, 0)),   # base carta: a word in -a, feminine suffix
+    ("cartazinho", (2, 1)),   # base cartaz: masculine suffix
+])
+def test_z_final_base_needs_a_word_stem(word, indices):
+    assert stressed_indices(word) == indices
+
+
+@pytest.mark.parametrize("stem", "corre cante sofre disse sale rose mare ana tata gaga toto popo pre pro".split())
+def test_paroxytone_words_are_not_accented_bases(stem):
+    assert stem not in stress.ACCENTED_BASES

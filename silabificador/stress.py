@@ -117,6 +117,7 @@ _BASES = json.loads(
 )
 ACCENTED_BASES = _BASES["accent"]
 Z_FINAL = frozenset(_BASES["z_final"])
+NOUN_STEMS = frozenset(_BASES["noun_stems"])
 
 #: The pre-1990 grave, which marked secondary stress: sòmente, cafèzinho. ``à``
 #: is excluded: it is crasis, and it is unstressed.
@@ -337,8 +338,9 @@ def diminutive_base(syllables: Sequence[str], word: str) -> Optional[str]:
     A final m is spelled n before the suffix. A word in a vowel plus z takes the
     suffix without a linking z (rapaz + inho), so rapazinho splits two ways, rapa +
     zinho or rapaz + inho. The z-final reading wins when stem + z is in
-    ``Z_FINAL``, unless the stem is a noun whose gender fits the suffix (carta +
-    zinha, not cartaz + inha: -a and -inha are feminine). Otherwise an oxytone base
+    ``Z_FINAL``, unless the stem is a word in -a and the suffix is feminine (carta +
+    zinha, not cartaz + inha: -a and -inha are feminine). An -o stem never
+    blocks the z-final reading (velozinho = veloz + inho). Otherwise an oxytone base
     that lost its accent before the z gets it back.
     """
     texts = [s.rstrip(SEPARATORS) for s in syllables]
@@ -355,6 +357,5 @@ def diminutive_base(syllables: Sequence[str], word: str) -> Optional[str]:
 
 
 def _gender_fits(stem: str, suffix: str) -> bool:
-    """Whether the suffix agrees in gender with an -a or -o stem."""
-    feminine = suffix.startswith("inha")
-    return stem.endswith("a") and feminine or stem.endswith("o") and not feminine
+    """Whether the stem is a word in -a and the suffix is feminine."""
+    return stem in NOUN_STEMS and suffix.startswith("inha")
