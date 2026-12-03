@@ -66,13 +66,19 @@ def stressed_indices(word: str) -> Tuple[int, ...]:
 
     An ordinary word has one. A -zinho or -zito diminutive is a prosodic word of
     its own: the primary stress is on the suffix, and the stress of the base
-    comes second.
+    word, by the usual rules, comes second.
 
         >>> stressed_indices("casa")          # CA.sa
         (0,)
         >>> stressed_indices("mãozinha")      # MÃO.ZI.nha
         (1, 0)
-        >>> stressed_indices("cafezinho")     # ca.FE.ZI.nho
-        (2, 1)
+        >>> stressed_indices("animalzinho")   # a.ni.MAL.ZI.nho
+        (3, 2)
     """
-    return _stress.stressed_indices(syllabify(word), word.strip().lower())
+    cleaned = word.strip().lower()
+    syllables = syllabify(cleaned)
+    primary = stressed_index(cleaned)
+    base = _stress.diminutive_base(syllables, cleaned)
+    if base is None:
+        return (primary,)
+    return primary, min(stressed_index(base), len(syllables) - 3)

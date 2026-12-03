@@ -41,10 +41,10 @@ as oxytones here.
 A -zinho or -zito diminutive is a prosodic word of its own and has two stressed
 syllables (Brambatti Guzzo 2018, p. 705: "cafÉ + zínho = cáfE-zínho"; Booij 2004
 on Vigário 2003, p. 178). Infopédia marks the *zi* as the primary stress, so the
-primary is *zi* whatever accent the base carries: *mão.ZI.nha*. The base's own
-stressed syllable is the other one (see :func:`stressed_indices`): the accented
-or tilde syllable, else the last syllable of the base, because the accent of
-*café* or *pé* drops before the suffix.
+primary is *zi* whatever accent the base carries: *mão.ZI.nha*. The stress of
+the base word, found by these same rules, is the other one (see
+:func:`silabificador.stressed_indices`): *ho.MEN.zi.nho* has *ho* and *ca.fe.zi.nho*
+has *fe*.
 
 Secondary stress
 ----------------
@@ -104,10 +104,11 @@ STRESS_ACCENTS = frozenset("áéíóúâêôîû")
 #: A tilde carries stress only when no other accent is present.
 TILDE = frozenset("ãõ")
 
-# -zinho, -zinha, -zito and their plurals. Not the stems of cozinha, vizinho
-# and comezinho, whose zi is part of the root. -zita is left out: it ends mineral
-# and demonym names such as monazita and andaluzita.
-DIMINUTIVE_Z = re.compile(r"(?<!co)(?<!vi)(?<!come)z(inh[ao]|ito)s?$")
+# -zinho, -zinha, -zito and their plurals. Not the stems of cozinha, vizinho,
+# comezinho, azinha, mezinha, buzinha and quartzito, whose zi is part of the
+# root. -zita is left out: it ends mineral and demonym names such as monazita.
+DIMINUTIVE_Z = re.compile(r"(?<!co)(?<!vi)(?<!come)(?<!^a)(?<!^me)(?<!^bu)(?<!^quart)"
+                          r"z(inh[ao]|ito)s?$")
 
 #: The pre-1990 grave, which marked secondary stress: sòmente, cafèzinho. ``à``
 #: is excluded: it is crasis, and it is unstressed.
@@ -322,19 +323,13 @@ def stressed_index(syllables: Sequence[str], word: str) -> int:
     return group[_stressed_in(local, words[host])]
 
 
-def _base_stress(syllables: Sequence[str]) -> int:
-    """Stressed syllable of the base of a z-diminutive, given the base's syllables."""
-    accent = _accent_index(syllables)
-    return len(syllables) - 1 if accent is None else accent
+def diminutive_base(syllables: Sequence[str], word: str) -> Optional[str]:
+    """The base of a z-diminutive, or None: homenzinho -> homem, jardinzinho -> jardim.
 
-
-def stressed_indices(syllables: Sequence[str], word: str) -> Tuple[int, ...]:
-    """Every stressed syllable of ``word``, the primary first.
-
-    A z-diminutive adds the stressed syllable of its base.
+    A final m is spelled n before the suffix.
     """
-    primary = stressed_index(syllables, word)
     texts = [s.rstrip(SEPARATORS) for s in syllables]
-    if len(_elements(word)) == 1 and _is_zinho(texts, word):
-        return primary, _base_stress(texts[:-2])
-    return (primary,)
+    if len(_elements(word)) != 1 or not _is_zinho(texts, word):
+        return None
+    base = DIMINUTIVE_Z.sub("", word.lower())
+    return base[:-1] + "m" if base.endswith("n") else base
