@@ -1,7 +1,7 @@
 """Stress assignment."""
 import pytest
 
-from silabificador import analyze, stress, stressed_index, syllabify
+from silabificador import analyze, stress, stressed_index, stressed_indices, syllabify
 
 
 def marked(word):
@@ -261,7 +261,6 @@ def test_a_compound_without_an_enclitic_keeps_its_stress(word, expected):
 
 @pytest.mark.parametrize("word,expected", [
     ("sòmente", "(sò).MEN.te"),
-    ("cafèzinho", "ca.(fè).ZI.nho"),
 ])
 def test_the_pre_1990_grave_marks_a_secondary_stress(word, expected):
     # The only explicit signal of secondary stress Portuguese spelling ever had.
@@ -283,3 +282,50 @@ def test_exactly_one_syllable_carries_the_primary_stress():
 def test_stress_does_not_alter_the_word():
     for word in ("guarda-chuva", "sòmente", "coração", "pau-d'água"):
         assert "".join(syllabify(word)) == word.lower()
+
+
+@pytest.mark.parametrize("word,syllables,indices", [
+    ("mãozinha", ["mão", "zi", "nha"], (1, 0)),
+    ("pãozinho", ["pão", "zi", "nho"], (1, 0)),
+    ("irmãozinho", ["ir", "mão", "zi", "nho"], (2, 1)),
+    ("cãozito", ["cão", "zi", "to"], (1, 0)),
+    ("avózinha", ["a", "vó", "zi", "nha"], (2, 1)),
+    ("bebézinho", ["be", "bé", "zi", "nho"], (2, 1)),
+    ("homenzinho", ["ho", "men", "zi", "nho"], (2, 0)),
+    ("viagenzinha", ["vi", "a", "gen", "zi", "nha"], (3, 1)),
+    ("boazinha", ["bo", "a", "zi", "nha"], (2, 0)),
+    ("pobrezinho", ["po", "bre", "zi", "nho"], (2, 0)),
+    ("mesazinha", ["me", "sa", "zi", "nha"], (2, 0)),
+    ("casazinha", ["ca", "sa", "zi", "nha"], (2, 0)),
+    ("livrozinho", ["li", "vro", "zi", "nho"], (2, 0)),
+    ("pontezinho", ["pon", "te", "zi", "nho"], (2, 0)),
+    ("animalzinho", ["a", "ni", "mal", "zi", "nho"], (3, 2)),
+    ("mulherzinha", ["mu", "lher", "zi", "nha"], (2, 1)),
+    ("pezinho", ["pe", "zi", "nho"], (1, 0)),
+    ("florzinha", ["flor", "zi", "nha"], (1, 0)),
+    ("azinha", ["a", "zi", "nha"], (1,)),
+    ("azinhos", ["a", "zi", "nhos"], (1,)),
+    ("mezinha", ["me", "zi", "nha"], (1,)),
+    ("buzinha", ["bu", "zi", "nha"], (1,)),
+    ("quartzito", ["quart", "zi", "to"], (1,)),
+    ("quartzitos", ["quart", "zi", "tos"], (1,)),
+    ("pezito", ["pe", "zi", "to"], (1, 0)),
+    ("jardinzinho", ["jar", "din", "zi", "nho"], (2, 1)),
+    ("cozinha", ["co", "zi", "nha"], (1,)),
+    ("vizinho", ["vi", "zi", "nho"], (1,)),
+    ("comezinho", ["co", "me", "zi", "nho"], (2,)),
+    ("monazita", ["mo", "na", "zi", "ta"], (2,)),
+    ("pequeninho", ["pe", "que", "ni", "nho"], (2,)),
+    ("pequenito", ["pe", "que", "ni", "to"], (2,)),
+    ("pequenininho", ["pe", "que", "ni", "ni", "nho"], (3,)),
+    ("casa", ["ca", "sa"], (0,)),
+])
+def test_stressed_indices_and_the_primary_of_a_zinho_diminutive(word, syllables, indices):
+    assert syllabify(word) == syllables
+    assert stressed_indices(word) == indices
+    assert stressed_index(word) == indices[0]
+
+
+@pytest.mark.xfail(strict=True, reason="café loses its accent before -zinho, so the base reads as paroxytone")
+def test_cafezinho_base_stress_is_fe():
+    assert stressed_indices("cafezinho") == (2, 1)

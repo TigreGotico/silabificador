@@ -1,9 +1,9 @@
-from typing import List
+from typing import List, Tuple
 
-from silabificador.syl import analyze, stressed_index, syllabify
+from silabificador.syl import analyze, stressed_index, stressed_indices, syllabify
 from silabificador.syllable import Syllable
 
-__all__ = ["Syllabifier", "Syllable", "analyze", "stressed_index", "syllabify"]
+__all__ = ["Syllabifier", "Syllable", "analyze", "stressed_index", "stressed_indices", "syllabify"]
 
 
 class Syllabifier:
@@ -26,3 +26,7 @@ class Syllabifier:
     def stressed_index(self, word: str) -> int:
         """See :func:`silabificador.stressed_index`."""
         return stressed_index(word)
+
+    def stressed_indices(self, word: str) -> Tuple[int, ...]:
+        """See :func:`silabificador.stressed_indices`."""
+        return stressed_indices(word)
