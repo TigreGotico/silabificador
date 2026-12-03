@@ -38,12 +38,13 @@ takes the ``u`` reading of rule 6. English loans such as *hobby* and *rugby* kee
 the stress of their source language; these rules do not cover them, and they read
 as oxytones here.
 
-A -zinho or -zito diminutive is a prosodic word of its own, so *mãozinha* has two
-stressed syllables (Brambatti Guzzo 2018, p. 705: "cafÉ + zínho = cáfE-zínho";
-Booij 2004 on Vigário 2003, p. 178). The primary stress is the base's: *mão* in
-*mão.zi.nha*, *fe* in *ca.fe.zi.nho*, where the accent of *café* drops, so an
-unaccented base is stressed on its last syllable. The suffix syllable *zi* is a
-second stressed syllable that no channel exposes yet.
+A -zinho or -zito diminutive is a prosodic word of its own and has two stressed
+syllables (Brambatti Guzzo 2018, p. 705: "cafÉ + zínho = cáfE-zínho"; Booij 2004
+on Vigário 2003, p. 178). Infopédia marks the *zi* as the primary stress, so the
+primary is *zi* whatever accent the base carries: *mão.ZI.nha*. The base's own
+stressed syllable is the other one (see :func:`stressed_indices`): the accented
+or tilde syllable, else the last syllable of the base, because the accent of
+*café* or *pé* drops before the suffix.
 
 Secondary stress
 ----------------
@@ -247,9 +248,7 @@ def _stressed_in(syllables: Sequence[str], word: str) -> int:
         return 0
 
     if _is_zinho(syllables, word):
-        base = syllables[:-2]
-        accent = _accent_index(base)
-        return len(base) - 1 if accent is None else accent
+        return len(syllables) - 2  # Infopedia puts the primary on zi
 
     accent = _accent_index(syllables)
     if accent is not None:
@@ -321,3 +320,21 @@ def stressed_index(syllables: Sequence[str], word: str) -> int:
     group = groups[host]
     local = [syllables[i].rstrip(SEPARATORS) for i in group]
     return group[_stressed_in(local, words[host])]
+
+
+def _base_stress(syllables: Sequence[str]) -> int:
+    """Stressed syllable of the base of a z-diminutive, given the base's syllables."""
+    accent = _accent_index(syllables)
+    return len(syllables) - 1 if accent is None else accent
+
+
+def stressed_indices(syllables: Sequence[str], word: str) -> Tuple[int, ...]:
+    """Every stressed syllable of ``word``, the primary first.
+
+    A z-diminutive adds the stressed syllable of its base.
+    """
+    primary = stressed_index(syllables, word)
+    texts = [s.rstrip(SEPARATORS) for s in syllables]
+    if len(_elements(word)) == 1 and _is_zinho(texts, word):
+        return primary, _base_stress(texts[:-2])
+    return (primary,)

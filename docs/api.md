@@ -96,6 +96,27 @@ stressed_index("casa")         # 0   CA.sa
 stressed_index("sílaba")       # 0   SÍ.la.ba
 ```
 
+## `stressed_indices`
+
+```python
+from silabificador import stressed_indices
+
+stressed_indices(word: str) -> tuple[int, ...]
+```
+
+Returns the index of every stressed syllable, the primary first. An ordinary
+word has one. A -zinho or -zito diminutive is a prosodic word of its own: the
+primary stress is on the suffix, and the stressed syllable of the base comes
+second. An unaccented base is stressed on its last syllable, because the accent
+of *café* or *pé* drops before the suffix.
+
+```python
+stressed_indices("casa")        # (0,)         CA.sa
+stressed_indices("mãozinha")    # (1, 0)       MÃO.ZI.nha
+stressed_indices("cafezinho")   # (2, 1)       ca.FE.ZI.nho
+stressed_indices("cozinha")     # (1,)         co.ZI.nha, not a diminutive
+```
+
 ## `Syllable`
 
 A frozen dataclass.
@@ -138,7 +159,7 @@ s.analyze("casa")           # [Syllable(onset='c', ...), ...]
 s.stressed_index("casa")    # 0
 ```
 
-A stateless wrapper with the three functions as methods. There is nothing to
+A stateless wrapper with the functions as methods. There is nothing to
 configure, and it loads no model.
 
 ## The layers

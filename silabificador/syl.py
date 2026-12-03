@@ -12,7 +12,7 @@ its own:
 """
 from __future__ import annotations
 
-from typing import List
+from typing import List, Tuple
 
 from . import stress as _stress
 from .parser import parse
@@ -59,3 +59,20 @@ def stressed_index(word: str) -> int:
     An empty word has no syllable, and returns ``0``.
     """
     return next((index for index, syllable in enumerate(analyze(word)) if syllable.stressed), 0)
+
+
+def stressed_indices(word: str) -> Tuple[int, ...]:
+    """Indices of every stressed syllable of ``word``, the primary first.
+
+    An ordinary word has one. A -zinho or -zito diminutive is a prosodic word of
+    its own: the primary stress is on the suffix, and the stress of the base
+    comes second.
+
+        >>> stressed_indices("casa")          # CA.sa
+        (0,)
+        >>> stressed_indices("mãozinha")      # MÃO.ZI.nha
+        (1, 0)
+        >>> stressed_indices("cafezinho")     # ca.FE.ZI.nho
+        (2, 1)
+    """
+    return _stress.stressed_indices(syllabify(word), word.strip().lower())
