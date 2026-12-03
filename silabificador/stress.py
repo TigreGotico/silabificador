@@ -38,6 +38,13 @@ takes the ``u`` reading of rule 6. English loans such as *hobby* and *rugby* kee
 the stress of their source language; these rules do not cover them, and they read
 as oxytones here.
 
+A -zinho or -zito diminutive is a prosodic word of its own, so *mãozinha* has two
+stressed syllables (Brambatti Guzzo 2018, p. 705: "cafÉ + zínho = cáfE-zínho";
+Booij 2004 on Vigário 2003, p. 178). The primary stress is the base's: *mão* in
+*mão.zi.nha*, *fe* in *ca.fe.zi.nho*, where the accent of *café* drops, so an
+unaccented base is stressed on its last syllable. The suffix syllable *zi* is a
+second stressed syllable that no channel exposes yet.
+
 Secondary stress
 ----------------
 Each element of a hyphenated compound keeps the stress it had alone. The last
@@ -83,8 +90,9 @@ from __future__ import annotations
 
 import dataclasses
 import json
+import re
 from importlib import resources
-from typing import List, Sequence, Set, Tuple
+from typing import List, Optional, Sequence, Set, Tuple
 
 from .graphemes import APOSTROPHES
 from .syllable import Syllable
@@ -94,6 +102,11 @@ STRESS_ACCENTS = frozenset("áéíóúâêôîû")
 
 #: A tilde carries stress only when no other accent is present.
 TILDE = frozenset("ãõ")
+
+# -zinho, -zinha, -zito and their plurals. Not the stems of cozinha, vizinho
+# and comezinho, whose zi is part of the root. -zita is left out: it ends mineral
+# and demonym names such as monazita and andaluzita.
+DIMINUTIVE_Z = re.compile(r"(?<!co)(?<!vi)(?<!come)z(inh[ao]|ito)s?$")
 
 #: The pre-1990 grave, which marked secondary stress: sòmente, cafèzinho. ``à``
 #: is excluded: it is crasis, and it is unstressed.
@@ -214,18 +227,33 @@ def _primary_element(syllables: Sequence[str], groups: Sequence[List[int]],
     return len(words) - 1 if words[host] in CLITIC_PRONOUNS else host
 
 
+def _accent_index(syllables: Sequence[str]) -> Optional[int]:
+    """The last syllable with a written accent, else the last with a tilde."""
+    for marks_ in (STRESS_ACCENTS, TILDE):
+        for index in range(len(syllables) - 1, -1, -1):
+            if not marks_.isdisjoint(syllables[index]):
+                return index
+    return None
+
+
+def _is_zinho(syllables: Sequence[str], word: str) -> bool:
+    """A -zinho/-zito diminutive: the suffix is its own prosodic word."""
+    return len(syllables) > 2 and DIMINUTIVE_Z.search(word.lower()) is not None
+
+
 def _stressed_in(syllables: Sequence[str], word: str) -> int:
     """Index of the stressed syllable of a *single* word (not a compound)."""
     if len(syllables) <= 1:
         return 0
 
-    for index in range(len(syllables) - 1, -1, -1):
-        if not STRESS_ACCENTS.isdisjoint(syllables[index]):
-            return index  # 1. ACCENT
+    if _is_zinho(syllables, word):
+        base = syllables[:-2]
+        accent = _accent_index(base)
+        return len(base) - 1 if accent is None else accent
 
-    for index in range(len(syllables) - 1, -1, -1):
-        if not TILDE.isdisjoint(syllables[index]):
-            return index  # 2. TILDE
+    accent = _accent_index(syllables)
+    if accent is not None:
+        return accent  # 1. ACCENT, 2. TILDE
 
     if word.lower() in LOANWORD_OXYTONES:
         return len(syllables) - 1

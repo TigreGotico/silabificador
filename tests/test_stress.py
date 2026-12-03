@@ -261,11 +261,14 @@ def test_a_compound_without_an_enclitic_keeps_its_stress(word, expected):
 
 @pytest.mark.parametrize("word,expected", [
     ("sòmente", "(sò).MEN.te"),
-    ("cafèzinho", "ca.(fè).ZI.nho"),
 ])
 def test_the_pre_1990_grave_marks_a_secondary_stress(word, expected):
     # The only explicit signal of secondary stress Portuguese spelling ever had.
     assert marked(word) == expected
+
+
+def test_the_grave_base_of_a_zinho_diminutive_keeps_the_primary():
+    assert marked("cafèzinho") == "ca.FÈ.zi.nho"
 
 
 def test_the_grave_of_crasis_is_not_a_stress_mark():
@@ -283,3 +286,27 @@ def test_exactly_one_syllable_carries_the_primary_stress():
 def test_stress_does_not_alter_the_word():
     for word in ("guarda-chuva", "sòmente", "coração", "pau-d'água"):
         assert "".join(syllabify(word)) == word.lower()
+
+
+@pytest.mark.parametrize("word,syllables,primary", [
+    ("mãozinha", ["mão", "zi", "nha"], 0),
+    ("pãozinho", ["pão", "zi", "nho"], 0),
+    ("mãezinha", ["mãe", "zi", "nha"], 0),
+    ("irmãozinho", ["ir", "mão", "zi", "nho"], 1),
+    ("manhãzinha", ["ma", "nhã", "zi", "nha"], 1),
+    ("cãozito", ["cão", "zi", "to"], 0),
+    ("avózinha", ["a", "vó", "zi", "nha"], 1),
+    ("bebézinho", ["be", "bé", "zi", "nho"], 1),
+    ("cafezinho", ["ca", "fe", "zi", "nho"], 1),
+    ("pezito", ["pe", "zi", "to"], 0),
+    ("jardinzinho", ["jar", "din", "zi", "nho"], 1),
+    ("cozinha", ["co", "zi", "nha"], 1),
+    ("vizinho", ["vi", "zi", "nho"], 1),
+    ("comezinho", ["co", "me", "zi", "nho"], 2),
+    ("pequeninho", ["pe", "que", "ni", "nho"], 2),
+    ("pequenito", ["pe", "que", "ni", "to"], 2),
+    ("pequenininho", ["pe", "que", "ni", "ni", "nho"], 3),
+])
+def test_zinho_stress_is_the_base_stress(word, syllables, primary):
+    assert syllabify(word) == syllables
+    assert stressed_index(word) == primary
