@@ -64,6 +64,14 @@ emitidos com separação dos dois elementos". The edge case `glória` accepts bo
 splits. A word that only Michaelis holds has only the Michaelis split, so 34 of
 the 41 Michaelis-only misses come from this difference.
 
+The library gives the written division. A pt-PT phonetic transcription can have
+one syllable fewer than the written division, in a word where a post-tonic or
+pretonic ⟨i⟩, ⟨e⟩ or ⟨u⟩ before a vowel is a glide: `rá.di.o`,
+`his.tó.ri.a` and `sé.ri.e` are three, four and three written syllables. Stress placement counts the
+written syllables, so `stressed_index` and `stressed_indices` index the written
+division. The stress gold of the benchmark keeps a word only when the vowel
+count of its IPA equals the written syllable count, so it holds no such word.
+
 The rules were first tuned on the words where Infopédia and the Portal agree,
 so the Portal score shows how close the engine is to one rule system, not how
 correct it is. Where a cited rule and the Portal disagree, the rule wins: the
