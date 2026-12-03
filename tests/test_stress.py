@@ -326,6 +326,20 @@ def test_stressed_indices_and_the_primary_of_a_zinho_diminutive(word, syllables,
     assert stressed_index(word) == indices[0]
 
 
-@pytest.mark.xfail(strict=True, reason="café loses its accent before -zinho, so the base reads as paroxytone")
-def test_cafezinho_base_stress_is_fe():
-    assert stressed_indices("cafezinho") == (2, 1)
+@pytest.mark.parametrize("word,indices", [
+    ("cafezinho", (2, 1)),   # base café: AO1990 Base XIII 2 drops the accent before -z-
+    ("bebezinho", (2, 1)),
+    ("avozinha", (2, 1)),
+    ("rapazinho", (2, 1)),   # rapaz + inho, not rapa + zinho
+    ("rapazito", (2, 1)),
+    ("rapazinhos", (2, 1)),
+    ("narizinho", (2, 1)),
+    ("luzinha", (1, 0)),
+    ("vozinha", (1, 0)),
+    ("cruzinha", (1, 0)),
+    ("cartazinho", (2, 1)),  # cartaz, masculine
+    ("cartazinha", (2, 0)),  # carta + zinha: -a and -inha are feminine
+    ("livrozinho", (2, 0)),
+])
+def test_z_diminutive_base_stress(word, indices):
+    assert stressed_indices(word) == indices
