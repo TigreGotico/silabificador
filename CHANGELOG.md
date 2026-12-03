@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.2.7a1](https://github.com/TigreGotico/silabificador/tree/2.2.7a1) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/silabificador/compare/2.2.6a1...2.2.7a1)
+
+**Merged pull requests:**
+
+- fix: base stress of z-diminutives that lost an accent or a final z [\#110](https://github.com/TigreGotico/silabificador/pull/110) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [2.2.6a1](https://github.com/TigreGotico/silabificador/tree/2.2.6a1) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/silabificador/compare/2.2.5a1...2.2.6a1)
