@@ -110,6 +110,14 @@ TILDE = frozenset("ãõ")
 DIMINUTIVE_Z = re.compile(r"(?<!co)(?<!vi)(?<!come)(?<!^a)(?<!^me)(?<!^bu)(?<!^quart)"
                           r"z(inh[ao]|ito)s?$")
 
+#: Oxytone bases that lose their accent before -zinho (cafe -> café), and the
+#: words in a vowel plus z (rapaz). Built by ``scripts/build_diminutive_bases.py``.
+_BASES = json.loads(
+    resources.files(__package__).joinpath("data", "diminutive_bases.json").read_text(encoding="utf-8")
+)
+ACCENTED_BASES = _BASES["accent"]
+Z_FINAL = frozenset(_BASES["z_final"])
+
 #: The pre-1990 grave, which marked secondary stress: sòmente, cafèzinho. ``à``
 #: is excluded: it is crasis, and it is unstressed.
 SECONDARY_ACCENTS = frozenset("èìòù")
@@ -324,12 +332,29 @@ def stressed_index(syllables: Sequence[str], word: str) -> int:
 
 
 def diminutive_base(syllables: Sequence[str], word: str) -> Optional[str]:
-    """The base of a z-diminutive, or None: homenzinho -> homem, jardinzinho -> jardim.
+    """The base of a z-diminutive, or None: homenzinho -> homem, cafezinho -> café.
 
-    A final m is spelled n before the suffix.
+    A final m is spelled n before the suffix. A word in a vowel plus z takes the
+    suffix without a linking z (rapaz + inho), so rapazinho splits two ways, rapa +
+    zinho or rapaz + inho. The z-final reading wins when stem + z is in
+    ``Z_FINAL``, unless the stem is a noun whose gender fits the suffix (carta +
+    zinha, not cartaz + inha: -a and -inha are feminine). Otherwise an oxytone base
+    that lost its accent before the z gets it back.
     """
     texts = [s.rstrip(SEPARATORS) for s in syllables]
     if len(_elements(word)) != 1 or not _is_zinho(texts, word):
         return None
-    base = DIMINUTIVE_Z.sub("", word.lower())
-    return base[:-1] + "m" if base.endswith("n") else base
+    word = word.lower()
+    match = DIMINUTIVE_Z.search(word)
+    stem = word[:match.start()]
+    if stem + "z" in Z_FINAL and not _gender_fits(stem, match.group(1)):
+        return stem + "z"
+    if stem in ACCENTED_BASES:
+        return ACCENTED_BASES[stem]
+    return stem[:-1] + "m" if stem.endswith("n") else stem
+
+
+def _gender_fits(stem: str, suffix: str) -> bool:
+    """Whether the suffix agrees in gender with an -a or -o stem."""
+    feminine = suffix.startswith("inha")
+    return stem.endswith("a") and feminine or stem.endswith("o") and not feminine

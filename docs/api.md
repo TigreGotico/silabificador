@@ -108,13 +108,18 @@ Returns the index of every stressed syllable, the primary first. An ordinary
 word has one. A -zinho or -zito diminutive is a prosodic word of its own: the
 primary stress is on the suffix, and the stressed syllable of the base comes
 second. The base is the word without the suffix, with a final *n* read as *m*
-(*homenzinho* from *homem*), and it takes the usual stress rules.
+(*homenzinho* from *homem*), and it takes the usual stress rules. Two cases need
+a word list from `silabificador/data/diminutive_bases.json`: a base that loses its
+accent before the *z* (*cafezinho* from *café*, AO1990 Base XIII 2), and a base in
+*z* (*rapazinho* from *rapaz*, not *rapa* + *zinho*).
 
 ```python
 stressed_indices("casa")        # (0,)         CA.sa
 stressed_indices("mãozinha")    # (1, 0)       MÃO.ZI.nha
 stressed_indices("animalzinho") # (3, 2)       a.ni.MAL.ZI.nho
 stressed_indices("homenzinho")  # (2, 0)       HO.men.ZI.nho
+stressed_indices("cafezinho")   # (2, 1)       ca.FE.ZI.nho
+stressed_indices("rapazinho")   # (2, 1)       ra.PA.ZI.nho
 stressed_indices("cozinha")     # (1,)         co.ZI.nha, not a diminutive
 ```
 
