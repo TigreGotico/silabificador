@@ -1,6 +1,9 @@
 """Build silabificador/data/diminutive_bases.json from the tugalex word list.
 
     python scripts/build_diminutive_bases.py path/to/tugalex/data/regional_dict.csv.gz
+    python scripts/build_diminutive_bases.py path/to/tugalex/data/regional_dict.csv.gz --check
+
+``--check`` writes nothing and exits 1 when the committed JSON differs from a rebuild.
 
 ``accent`` maps the spelling of a base before -zinho/-zito to the base itself,
 for oxytone bases that lose their accent there (AO1990 Base XIII 2: cafezada
@@ -30,7 +33,7 @@ KEEP = {"bebe": "bebé", "avo": "avô"}
 PAROXYTONE = frozenset("corre cante sofre disse sale rose mare ana tata gaga toto popo pre pro".split())
 
 
-def main(path: str) -> None:
+def build(path: str) -> dict:
     with gzip.open(path, "rt", encoding="utf-8") as handle:
         handle.readline()  # source comment
         words = {row["word"] for row in csv.DictReader(handle)}
@@ -43,10 +46,26 @@ def main(path: str) -> None:
     accent.update(KEEP)
     z_final = sorted(w for w in words if w.isalpha() and w[-1] == "z" and w[-2] in VOWELS)
     noun_stems = sorted({w[:-1] for w in z_final if w[-2] == "a" and w[:-1] in words})
-    data = {"accent": dict(sorted(accent.items())), "z_final": z_final, "noun_stems": noun_stems}
-    OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"{len(words)} words in, {len(accent)} accent stems and {len(z_final)} z-final words, {len(noun_stems)} noun stems out")
+    return {"accent": dict(sorted(accent.items())), "z_final": z_final, "noun_stems": noun_stems}
+
+
+def render(data: dict) -> str:
+    return json.dumps(data, ensure_ascii=False, indent=1) + "\n"
+
+
+def main(path: str, check: bool) -> int:
+    data = build(path)
+    if check:
+        if OUT.read_text(encoding="utf-8") != render(data):
+            print(f"{OUT} differs from a rebuild")
+            return 1
+        print(f"{OUT.name} matches a rebuild")
+        return 0
+    OUT.write_text(render(data), encoding="utf-8")
+    print(f"{len(data['accent'])} accent stems and {len(data['z_final'])} z-final words, "
+          f"{len(data['noun_stems'])} noun stems out")
+    return 0
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    sys.exit(main(sys.argv[1], "--check" in sys.argv[2:]))
