@@ -1,6 +1,14 @@
 # Changelog
 
-## [2.3.0a1](https://github.com/TigreGotico/silabificador/tree/2.3.0a1) (2026-12-04)
+## [2.3.1a1](https://github.com/TigreGotico/silabificador/tree/2.3.1a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/silabificador/compare/2.3.0a1...2.3.1a1)
+
+**Merged pull requests:**
+
+- fix: -mente takes the primary stress before a marked base [\#118](https://github.com/TigreGotico/silabificador/pull/118) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [2.3.0a1](https://github.com/TigreGotico/silabificador/tree/2.3.0a1) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/silabificador/compare/2.2.8a1...2.3.0a1)
 
