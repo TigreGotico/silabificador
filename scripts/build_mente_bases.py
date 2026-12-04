@@ -1,9 +1,14 @@
 """Build silabificador/data/mente_bases.json from the tugalex word list.
 
-    python scripts/build_mente_bases.py path/to/tugalex/data/regional_dict.csv.gz
-    python scripts/build_mente_bases.py path/to/tugalex/data/regional_dict.csv.gz --check
+    python scripts/build_mente_bases.py
+    python scripts/build_mente_bases.py --check
 
-``--check`` writes nothing and exits 1 when the committed JSON differs from a rebuild.
+The word list comes from the tugalex package (``TugaLexicon.get_wordlist``, all regions). The
+JSON ``source`` field records the tugalex version. tugalex ships the word list in its wheel, so
+there is no data revision to record. The adverbs are under ``bases``.
+
+``--check`` writes nothing and exits 1 when the committed JSON differs from a rebuild
+(the ``source`` field is not compared).
 
 The table maps a -mente adverb to the adjective it comes from, with the accent
 that the adjective loses in the adverb (AO1990 Base XIII 1: rapidamente, from
@@ -39,7 +44,9 @@ mormente is mor (archaic maior) plus -mente, kept by ``KEEP`` like somente.
 """
 import csv
 import gzip
+import itertools
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -82,10 +89,29 @@ def pick(stem: str, options: list) -> str:
     return chosen[0]
 
 
-def build(path: str) -> tuple:
-    with gzip.open(path, "rt", encoding="utf-8") as handle:
-        handle.readline()  # source comment
-        words = {row["word"] for row in csv.DictReader(handle)}
+REGIONS = "lbx rjx spx lda mpx dli".split()
+
+
+def word_list() -> tuple:
+    """The word forms of every region and the source record.
+
+    TUGALEX_REGIONAL_DICT, the path of a ``word`` column CSV (gzip), overrides tugalex for offline use.
+    """
+    if path := os.environ.get("TUGALEX_REGIONAL_DICT"):
+        with gzip.open(path, "rt", encoding="utf-8") as handle:
+            first = handle.readline()
+            rows = csv.DictReader(handle if first.startswith("#") else itertools.chain([first], handle))
+            return {row["word"] for row in rows}, {"word_list": path}
+    from importlib.metadata import version
+
+    from tugalex import TugaLexicon
+
+    lexicon = TugaLexicon()
+    words = {word for region in REGIONS for word in lexicon.get_wordlist(region)}
+    return words, {"tugalex": version("tugalex"), "word_list": "TugaLexicon.get_wordlist, regions " + " ".join(REGIONS)}
+
+
+def build(words: set) -> tuple:
     by_fold = {}
     for word in words:
         if word.replace("-", "").isalpha():
@@ -130,19 +156,20 @@ def build(path: str) -> tuple:
     return dict(sorted(table.items())), ambiguous, verbs, missing, fallback, len(words), len(mente)
 
 
-def render(table: dict) -> str:
-    return json.dumps(table, ensure_ascii=False, indent=1) + "\n"
+def render(table: dict, source: dict) -> str:
+    return json.dumps({"source": source, "bases": table}, ensure_ascii=False, indent=1) + "\n"
 
 
-def main(path: str, check: bool) -> int:
-    table, ambiguous, verbs, missing, fallback, n_words, n_mente = build(path)
+def main(check: bool) -> int:
+    words, source = word_list()
+    table, ambiguous, verbs, missing, fallback, n_words, n_mente = build(words)
     if check:
-        if OUT.read_text(encoding="utf-8") != render(table):
+        if json.loads(OUT.read_text(encoding="utf-8"))["bases"] != table:
             print(f"{OUT} differs from a rebuild")
             return 1
         print(f"{OUT.name} matches a rebuild: {len(table)} rows")
         return 0
-    OUT.write_text(render(table), encoding="utf-8")
+    OUT.write_text(render(table, source), encoding="utf-8")
     print(f"{n_words} words, {n_mente} in -mente in; {len(table)} out, {len(missing)} not in the table")
     print("ambiguous:", ambiguous)
     print("dropped as -mentar verb forms:", len(verbs), verbs[:40])
@@ -152,4 +179,4 @@ def main(path: str, check: bool) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1], "--check" in sys.argv[2:]))
+    sys.exit(main("--check" in sys.argv[1:]))
