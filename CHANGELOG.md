@@ -1,5 +1,21 @@
 # Changelog
 
+## [2.3.3a1](https://github.com/TigreGotico/silabificador/tree/2.3.3a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/silabificador/compare/2.3.2a1...2.3.3a1)
+
+**Merged pull requests:**
+
+- fix: drift tests read the word list through the public tugalex API [\#124](https://github.com/TigreGotico/silabificador/pull/124) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [2.3.2a1](https://github.com/TigreGotico/silabificador/tree/2.3.2a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/silabificador/compare/2.3.1a1...2.3.2a1)
+
+**Merged pull requests:**
+
+- fix: mente\_bases picks the feminine base; add medicamente, mormente, --check [\#121](https://github.com/TigreGotico/silabificador/pull/121) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [2.3.1a1](https://github.com/TigreGotico/silabificador/tree/2.3.1a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/silabificador/compare/2.3.0a1...2.3.1a1)
