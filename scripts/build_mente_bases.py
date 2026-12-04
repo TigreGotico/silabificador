@@ -1,6 +1,9 @@
 """Build silabificador/data/mente_bases.json from the tugalex word list.
 
     python scripts/build_mente_bases.py path/to/tugalex/data/regional_dict.csv.gz
+    python scripts/build_mente_bases.py path/to/tugalex/data/regional_dict.csv.gz --check
+
+``--check`` writes nothing and exits 1 when the committed JSON differs from a rebuild.
 
 The table maps a -mente adverb to the adjective it comes from, with the accent
 that the adjective loses in the adverb (AO1990 Base XIII 1: rapidamente, from
@@ -11,7 +14,9 @@ A stem (the word minus -mente) is a base when a word of the list, or the feminin
 of a list word in -o, matches it when acute, circumflex and grave accents are ignored. The tilde and the cedilla
 are kept, because the adverb keeps them (cristãmente, from cristã). When two words match,
 the accented one wins for stems in -ia, -ica, -ida, -il and -vel (pública, not the verb
-publica; sábia, not sabiá) and the plain one wins otherwise.
+publica) and the plain one wins otherwise. The base of an adverb is the feminine
+(or the invariable) adjective, so for a stem in -a a candidate with an accented final
+vowel is the masculine or another word, never the base: sábia, not sabiá.
 
 The feminine forms that the list may lack are built from list words: -o to -a,
 -or and -u and -ol to +a, -ão to -ã (são, sã), -ês to -esa. When no base is found, a stem in -a of five letters or more is
@@ -23,9 +28,14 @@ hyphenated adverb takes the base of its last member after the same prefix
 Left out by construction:
 * a stem shorter than 4 letters (semente, demente, clemente, veemente), except the
   names in ``KEEP``;
-* a word that is a subjunctive form of a -mentar verb of the list: comente (comentar),
-  aumente, alimente;
+* a word that is a subjunctive form of a -mentar verb of the list (fundamente, from
+  fundamentar; its stem funda is a noun, not an adjective). The list has no part of speech, so
+  an adverb that has an adjective base and the form of a -mentar verb is named in ``KEEP``,
+  and the adverb reading wins: medicamente (médica), not a form of medicar. The filter
+  drops no other word with an adjective base;
 * the names in ``NOT_ADVERBS``, nouns and adjectives that end in -mente.
+
+mormente is mor (archaic maior) plus -mente, kept by ``KEEP`` like somente.
 """
 import csv
 import gzip
@@ -38,13 +48,13 @@ PLAIN = str.maketrans("áéíóúâêôà", "aeiouaeoa")
 ACCENT_PREFERRED = ("ia", "ica", "ida", "il", "vel")
 #: somente is só + mente (AO1990 Base XIII 1), a stem too short for the rule. doidamente is from
 #: doida, not doída.
-KEEP = {"somente": "só", "doidamente": "doida", "boamente": "boa", "vãmente": "vã",
+KEEP = {"somente": "só", "mormente": "mor", "medicamente": "médica", "doidamente": "doida", "boamente": "boa", "vãmente": "vã",
         "sãmente": "sã", "comumente": "comum", "diametralmente": "diametral",
         "vilmente": "vil", "unamente": "una", "piamente": "pia", "ocamente": "oca"}
 #: Words in -mente that are not adverbs, although their stem is a word.
 NOT_ADVERBS = frozenset(
     "dormente premente deprimente fremente tremente temente intemente retremente inclemente "
-    "mormente mente batata-semente".split())
+    "mente batata-semente".split())
 
 
 def fold(word: str) -> str:
@@ -61,16 +71,27 @@ def feminine(word: str) -> str:
     return word + "a" if word.endswith(("or", "u", "ol")) else ""
 
 
-def main(path: str) -> None:
+def pick(stem: str, options: list) -> str:
+    """The base among candidates that differ only in acute, circumflex and grave accents."""
+    accented = [o for o in options if o != fold(o)]
+    plain = [o for o in options if o == fold(o)]
+    chosen = accented if stem.endswith(ACCENT_PREFERRED) else plain
+    chosen = chosen or options
+    if stem.endswith("a"):  # the feminine ends in a plain a: sábia, not sabiá
+        chosen = [o for o in chosen if o[-1] == "a"] or chosen
+    return chosen[0]
+
+
+def build(path: str) -> tuple:
     with gzip.open(path, "rt", encoding="utf-8") as handle:
         handle.readline()  # source comment
         words = {row["word"] for row in csv.DictReader(handle)}
     by_fold = {}
     for word in words:
-        if word.isalpha():
+        if word.replace("-", "").isalpha():
             by_fold.setdefault(fold(word), []).append(word)
     for word in words:  # the feminine of an adjective, which the list may lack
-        if word.isalpha() and (fem := feminine(word)) and fem not in words:
+        if word.replace("-", "").isalpha() and (fem := feminine(word)) and fem not in words:
             by_fold.setdefault(fold(fem), []).append(fem)
     table, ambiguous, verbs, missing, fallback = dict(KEEP), [], [], [], []
     mente = sorted(w for w in words if w.isalpha() and w.endswith("mente"))
@@ -88,11 +109,7 @@ def main(path: str) -> None:
             options = sorted(by_fold.get(fold(stem), []))
             if len(options) > 1:
                 ambiguous.append((word, options))
-                accented = [o for o in options if o != fold(o)]
-                plain = [o for o in options if o == fold(o)]
-                pick = accented if stem.endswith(ACCENT_PREFERRED) else plain
-                options = pick or options
-            table[word] = options[0]
+            table[word] = pick(stem, options)
         elif stem.endswith("a") and len(stem) >= 5:
             table[word] = stem
             fallback.append(word)
@@ -101,20 +118,38 @@ def main(path: str) -> None:
     for word in hyphenated:
         head, _, last = word.rpartition("-")
         stem = last[:-5]
-        if last in table:
+        if fold(word[:-5]) in by_fold:  # the whole stem is a hyphenated word: sub-reptícia
+            table[word] = pick(word[:-5], sorted(by_fold[fold(word[:-5])]))
+        elif last in table:
             table[word] = f"{head}-{table[last]}"
         elif stem.endswith("a") and len(stem) >= 5:
             table[word] = f"{head}-{stem}"
             fallback.append(word)
         else:
             missing.append(word)
-    OUT.write_text(json.dumps(dict(sorted(table.items())), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"{len(words)} words, {len(mente)} in -mente in; {len(table)} out, {len(missing)} not in the table")
+    return dict(sorted(table.items())), ambiguous, verbs, missing, fallback, len(words), len(mente)
+
+
+def render(table: dict) -> str:
+    return json.dumps(table, ensure_ascii=False, indent=1) + "\n"
+
+
+def main(path: str, check: bool) -> int:
+    table, ambiguous, verbs, missing, fallback, n_words, n_mente = build(path)
+    if check:
+        if OUT.read_text(encoding="utf-8") != render(table):
+            print(f"{OUT} differs from a rebuild")
+            return 1
+        print(f"{OUT.name} matches a rebuild: {len(table)} rows")
+        return 0
+    OUT.write_text(render(table), encoding="utf-8")
+    print(f"{n_words} words, {n_mente} in -mente in; {len(table)} out, {len(missing)} not in the table")
     print("ambiguous:", ambiguous)
     print("dropped as -mentar verb forms:", len(verbs), verbs[:40])
     print("stem fallback:", len(fallback))
     print("not in the table:", missing)
+    return 0
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    sys.exit(main(sys.argv[1], "--check" in sys.argv[2:]))

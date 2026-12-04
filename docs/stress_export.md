@@ -76,6 +76,18 @@ Each row names the key that the IR needs.
 | An unstressed monosyllable element carries no secondary stress | The IR reads the element as cliticless. | None |
 | *sob* is unstressed in the IR spec and stressed in silabificador | `cliticless` is one list per spec, and silabificador leaves *sob* out so that *sob-roda* keeps its prefix stress. | None: the spec decides |
 
+## Planned keys for the base tables
+
+Two tables give the base of a derived word, and the base stress is the secondary stress of the word.
+The fragment does not emit these keys, because the IR defines no key for them.
+The names below are planned, not emitted.
+
+| Table | Planned key | Value | Status |
+|---|---|---|---|
+| `mente_bases.json`, `diminutive_bases.json` | `stress.noncohering.suffixes` | `mente`, `zinho`, `zinha`, `zito`, `zita` and their plurals: each suffix is a prosodic word with its own primary stress | planned, not emitted |
+| both tables | `stress.noncohering.exceptions` | words that carry the suffix letters without the suffix (*cozinha*, *vizinho*, *semente*, *demente*) | planned, not emitted |
+| both tables | `stress.noncohering.bases` | derived word to base word and suffix (*rapidamente* to *rápida* and `mente`, *cafezinho* to *café* and `zinho`) | planned, not emitted |
+
 ## Parity test
 
 `tests/stress_reader.py` is a reader of the fragment. It applies only the eight
