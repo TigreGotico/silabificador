@@ -360,3 +360,66 @@ def test_z_final_base_needs_a_word_stem(word, indices):
 @pytest.mark.parametrize("stem", "corre cante sofre disse sale rose mare ana tata gaga toto popo pre pro".split())
 def test_paroxytone_words_are_not_accented_bases(stem):
     assert stem not in stress.ACCENTED_BASES
+
+
+@pytest.mark.parametrize("word,expected", [
+    ("cristãmente", 2),     # cris.tã.MEN.te
+    ("irmãmente", 2),
+    ("vãmente", 1),
+    ("sãmente", 1),
+    ("alemãzinha", 3),      # a.le.mã.ZI.nha
+    ("órfãzinha", 2),
+    ("bênçãozinha", 2),
+    ("mãozinha", 1),
+    ("irmãozinho", 2),
+    ("rapidamente", 3),
+    ("ràpidamente", 3),
+    ("sòmente", 1),
+    ("cafèzinho", 2),
+    ("cafezinho", 2),
+    ("cozinha", 1),
+    ("vizinho", 1),
+    ("comezinho", 2),
+    ("semente", 1),
+    ("mente", 0),
+    ("demente", 1),
+    ("clemente", 1),
+    ("veemente", 2),
+    ("aumente", 1),
+    ("órfã", 0),       # ÓR.fã
+    ("alemã", 2),
+])
+def test_unmarking_suffix_takes_primary(word, expected):
+    assert stressed_index(word) == expected
+
+
+@pytest.mark.parametrize("word,expected", [
+    ("cristãmente", (2, 1)),
+    ("rapidamente", (3, 0)),
+    ("apaticamente", (4, 1)),
+    ("invencivelmente", (4, 2)),
+    ("facilmente", (2, 0)),
+    ("felizmente", (2, 1)),
+    ("somente", (1, 0)),
+    ("vãmente", (1, 0)),
+    ("sãmente", (1, 0)),
+    ("assustadoramente", (5, 3)),
+    ("cruamente", (2, 0)),
+    ("designadamente", (4, 2)),
+    ("mal-educadamente", (5, 3)),
+    ("lentamente", (2, 0)),
+    ("órfãzinha", (2, 0)),
+    ("alemãzinha", (3, 2)),
+    ("bênçãozinha", (2, 0)),
+    ("semente", (1,)),
+    ("demente", (1,)),
+    ("clemente", (1,)),
+    ("veemente", (2,)),
+    ("dormente", (1,)),
+    ("deprimente", (2,)),
+    ("aumente", (1,)),
+    ("comente", (1,)),
+    ("alimente", (2,)),
+])
+def test_second_stress_of_mente_and_diminutives(word, expected):
+    assert stressed_indices(word) == expected

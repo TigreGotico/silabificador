@@ -119,6 +119,12 @@ ACCENTED_BASES = _BASES["accent"]
 Z_FINAL = frozenset(_BASES["z_final"])
 NOUN_STEMS = frozenset(_BASES["noun_stems"])
 
+#: -mente adverb -> its adjective, with the accent the adverb lost (rapidamente ->
+#: rápida). Built by ``scripts/build_mente_bases.py``.
+MENTE_BASES = json.loads(
+    resources.files(__package__).joinpath("data", "mente_bases.json").read_text(encoding="utf-8")
+)
+
 #: The pre-1990 grave, which marked secondary stress: sòmente, cafèzinho. ``à``
 #: is excluded: it is crasis, and it is unstressed.
 SECONDARY_ACCENTS = frozenset("èìòù")
@@ -252,13 +258,26 @@ def _is_zinho(syllables: Sequence[str], word: str) -> bool:
     return len(syllables) > 2 and DIMINUTIVE_Z.search(word.lower()) is not None
 
 
+def is_mente(syllables: Sequence[str], word: str) -> bool:
+    """A -mente adverb. Written ``-mente`` after a base: sòmente, not mente."""
+    return len(syllables) > 2 and word.lower().endswith("mente")
+
+
+def _suffix_takes_stress(syllables: Sequence[str], word: str) -> bool:
+    """A suffix, -mente or a z-diminutive, that takes the primary stress.
+
+    The accent or tilde of the base does not: cristãmente, órfãzinha.
+    """
+    return is_mente(syllables, word) or _is_zinho(syllables, word)
+
+
 def _stressed_in(syllables: Sequence[str], word: str) -> int:
     """Index of the stressed syllable of a *single* word (not a compound)."""
     if len(syllables) <= 1:
         return 0
 
-    if _is_zinho(syllables, word):
-        return len(syllables) - 2  # Infopedia puts the primary on zi
+    if _suffix_takes_stress(syllables, word):
+        return len(syllables) - 2  # Infopedia puts the primary on zi, men
 
     accent = _accent_index(syllables)
     if accent is not None:
