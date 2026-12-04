@@ -123,7 +123,7 @@ NOUN_STEMS = frozenset(_BASES["noun_stems"])
 #: rápida). Built by ``scripts/build_mente_bases.py``.
 MENTE_BASES = json.loads(
     resources.files(__package__).joinpath("data", "mente_bases.json").read_text(encoding="utf-8")
-)
+)["bases"]
 
 #: The pre-1990 grave, which marked secondary stress: sòmente, cafèzinho. ``à``
 #: is excluded: it is crasis, and it is unstressed.

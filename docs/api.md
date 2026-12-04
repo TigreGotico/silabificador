@@ -123,6 +123,8 @@ a word list from `silabificador/data/diminutive_bases.json`: a base that loses i
 accent before the *z* (*cafezinho* from *café*, AO1990 Base XIII 2), and a base in
 *z* (*rapazinho* from *rapaz*, not *rapa* + *zinho*).
 
+The build scripts rebuild `mente_bases.json` and `diminutive_bases.json` from the tugalex word list. Run `python scripts/build_mente_bases.py --check` and `python scripts/build_diminutive_bases.py --check` to compare each committed table with a rebuild, and run the same commands without `--check` to write it.
+
 ```python
 stressed_indices("casa")        # (0,)         CA.sa
 stressed_indices("mãozinha")    # (1, 0)       MÃO.ZI.nha

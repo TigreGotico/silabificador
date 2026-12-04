@@ -1,4 +1,8 @@
 {
+ "source": {
+  "tugalex": "3.1.0a1",
+  "word_list": "TugaLexicon.get_wordlist, regions lbx rjx spx lda mpx dli"
+ },
  "accent": {
   "acaraje": "acarajé",
   "acola": "acolá",
