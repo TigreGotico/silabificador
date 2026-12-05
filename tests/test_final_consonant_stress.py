@@ -28,7 +28,7 @@ ROWS = [
             w, ipa, int(n),
             id=w,
             marks=pytest.mark.xfail(
-                strict=True, raises=AssertionError, reason="issue 98: final consonant outside r l z x n ps gets penultimate stress"
+                strict=True, raises=AssertionError, reason="#98: final consonant outside r l z x n ps gets penultimate stress"
             ) if w not in MONOSYLLABLES and w[-1] not in LISTED_ENDINGS else (),
         )
         for w, ipa, n in ROWS

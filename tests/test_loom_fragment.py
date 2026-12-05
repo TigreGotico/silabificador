@@ -37,7 +37,7 @@ def test_the_ir_splits_every_sample_word_as_syllabify():
         pytest.param(
             w,
             marks=pytest.mark.xfail(
-                strict=True, raises=AssertionError, reason="issue 97: IR fragment lacks the hiatus rules"
+                strict=True, raises=AssertionError, reason="#97: IR fragment lacks the hiatus rules"
             ),
         )
         for w in IU_WORDS + ["decaimento", "intuição", "imbuia"]

@@ -58,11 +58,11 @@ opposite split.
 | diphthong | hiatus | what decides |
 |---|---|---|
 | `pais` | `pa.ís` | an accent pins a close vowel as a nucleus |
-| `pais`, `mais`, `de.pois` | `a.in.da`, `ca.ir`, `ju.iz`, `ru.im` | a coda `l m n r z` blocks the diphthong; `s`/`x` do not |
+| `pais`, `mais`, `de.pois` | `a.in.da`, `ca.ir`, `ju.iz`, `ru.im` | a coda `l m n r z` blocks the diphthong. `s`/`x` do not |
 | `bai.le` | `ra.i.nha`, `mo.i.nho` | a following `nh` pulls the vowel into its own syllable |
 | `bair.ro` | `ca.ir` | a geminate `rr` spells one consonant, so it closes nothing |
-| `mãe`, `pão`, `põe` | `co.e.lho` | a nasal nucleus licenses a mid offglide; a plain one does not |
-| `ao`, `aos` | `a.or.ta`, `ca.os` | AO90 Base VII 1 Obs. admits the diphthong `ao` in the contractions of `a` with `o`; loan derivatives such as `maometano` are open |
+| `mãe`, `pão`, `põe` | `co.e.lho` | a nasal nucleus licenses a mid offglide. A plain one does not |
+| `ao`, `aos` | `a.or.ta`, `ca.os` | AO90 Base VII 1 Obs. admits the diphthong `ao` in the contractions of `a` with `o`. Loan derivatives such as `maometano` are open |
 | `viu`, `par.tiu` | `ci.u.men.to`, `mi.u.de.za` | `iu` is a diphthong only in the stressed syllable |
 | `flu.iu`, `pa.uis` | `flui.do` | a stressed `iu`/`ui` after a vowel is the diphthong, and the vowel before it stands alone |
 
@@ -75,17 +75,11 @@ Triphthongs need no rule either. In *quais* and *Uruguai* the leading glide
 is spelled inside the `qu`/`gu` onset, so layer 1 has already absorbed it,
 and what reaches layer 2 is a plain nucleus with one offglide.
 
-The last two rows depend on stress, so they run after the stress rules have
-read a first pass. Mateus & d'Andrade (1998, p. 18) list the falling
-diphthong [iw] only in a stressed syllable (*viu*). An unstressed `iu`, as in
-*miudeza*, is a glide before a vowel, and such glides "are syllable nuclei at
-the base level" (p. 20-21). The rule does not extend to `ui`, because the
-same table has a pre-stressed [uj] in *cuidado*. For the verb forms, AO90
-Base X 6 writes no accent on "os ditongos tónicos grafados iu e ui, quando
-precedidos de vogal: distraiu, instruiu, pauis", and Base XX 4 divides
-`flu-iu`. A first pass that reads *flui.u* leaves a stressed `u` alone after a
-vowel, which Base X 5 would accent. In a paroxytone, Base X 4 leaves that
-vowel unaccented, so *bai.u.ca* stays as it is.
+The last two rows depend on stress, so they run after the stress rules have read a first pass. Mateus & d'Andrade (1998, p. 18) list the falling diphthong [iw] only in a stressed syllable (*viu*). An unstressed `iu`, as in *miudeza*, is a glide before a vowel, and such glides "are syllable nuclei at the base level" (p.
+
+20-21). The rule does not extend to `ui`, because the same table has a pre-stressed [uj] in *cuidado*. For the verb forms, AO90 Base X 6 writes no accent on "os ditongos tónicos grafados iu e ui, quando precedidos de vogal: distraiu, instruiu, pauis". Base XX 4 divides `flu-iu`. A first pass that reads *flui.u* leaves a stressed `u` alone after a vowel, which Base X 5 would accent.
+
+In a paroxytone, Base X 4 leaves that vowel unaccented, so *bai.u.ca* stays as it is.
 
 ## Layer 3: one principle for consonants
 
@@ -121,11 +115,7 @@ ab.le.gar         but   a.bran.dar     (brandar, not ab + randar)
 dis.tri.bu.i.dor  but   cui.da.do      (cuidado has no seam in it)
 ```
 
-`silabificador.morphology` holds a small lexicon for these cases. It stores
-morphemes, not answers: it records that *sublocar* is *sub* + *locar*, and
-the ordinary rules then derive `sub.lo.car`. One `loc` entry covers
-*sublocar, sublocação, sublocatário, sublocador*, including words nobody
-tested.
+`silabificador.morphology` holds a small lexicon for these cases. It stores morphemes, not answers: it records that *sublocar* is *sub* + *locar*, and the ordinary rules then derive `sub.lo.car`. One `loc` entry covers *sublocar, sublocação, sublocatário, sublocador*, including words nobody tested.
 
 Base XX 1 of the 1990 Orthographic Agreement names this class, "vários
 compostos cujos prefixos terminam em b ou d: ab-legação, ad-ligar, sub-lunar,
@@ -153,12 +143,7 @@ proparoxytone, because the spelling rules would have required an accent to
 say so. That is why `sá.bi.a`, `sa.bi.a`, and `sa.bi.á` are three different
 words.
 
-A final `y` or `w` comes from a spelling older than 1943. A final `y` is the
-`i` that the 1943 Formulário puts in its place. Item 6. lets `w` become `u` or
-`v` by its sound, and the library reads a final `w` as `u`. The Formulário Ortográfico of the Academia Brasileira de
-Letras (1943) says "O y, que é substituído pelo i" (9.) and "O w substitui-se,
-em palavras portuguêsas ou aportuguesadas, por u ou v, conforme o seu valor
-fonético" (6.).
+A final `y` or `w` comes from a spelling older than 1943. A final `y` is the `i` that the 1943 Formulário puts in its place. Item 6. lets `w` become `u` or `v` by its sound, and the library reads a final `w` as `u`. The Formulário Ortográfico of the Academia Brasileira de Letras (1943) says "O y, que é substituído pelo i" (9.). It also says "O w substitui-se, em palavras portuguêsas ou aportuguesadas, por u ou v, conforme o seu valor fonético" (6.).
 
 Figueiredo's Novo Diccionário (1913) sends *Paraguay* to *Paraguai* and
 *Piauhy* to *Piauí*, and it writes an accent on the paroxytone *Júry*:
@@ -177,7 +162,7 @@ rules do not cover them, so they read as oxytones.
 ### Secondary stress
 
 A hyphenated compound is two words wearing one coat, and each element keeps
-the stress it had alone. The last element takes the primary stress; the
+the stress it had alone. The last element takes the primary stress. The
 earlier ones are demoted to secondary:
 
 ```python
@@ -195,7 +180,7 @@ one of them.
 
 Before 1990, a grave accent marked secondary stress (`sòmente`, `cafèzinho`).
 The engine still honors it where it appears. The grave on `à` is not a
-stress mark; it is crasis, and the engine marks no secondary stress for it.
+stress mark. It is crasis, and the engine marks no secondary stress for it.
 
 The secondary stress of `-mente` and `-zinho` words is not marked.
 `rapidamente` comes from `rápida`, but the suffix drops the base's accent,
@@ -208,48 +193,25 @@ The productive prefixes are not implemented: `ciber-`, `hiper-`, `super-`,
 `inter-`. Base XX of the 1990 Orthographic Agreement says that syllable
 division "se não tem de atender aos elementos constitutivos dos vocábulos
 segundo a etimologia", and gives `hi-pe-ra-cús-ti-co` and `su-pe-rá-ci-do`.
-That permits the prefix boundary but does not require it. Infopédia often keeps
-it (`ci.ber.as.sé.di.o`) but not consistently, en.wiktionary rarely keeps it,
-and the Portal da Língua Portuguesa never does. The engine follows the
-Agreement's examples. The edge-case gold accepts both splits where a source
-gives each.
 
-Some hiatus-or-diphthong choices are lexical. Mateus & d'Andrade (1998, p. 27)
-write that "the phonetic glides of the falling diphthongs are [-cons] segments
-and are lexically marked". Before the stress, `ai`, `au`, `ei`, `eu`, `oi` and
-`ui` are diphthongs in most words (`cui.da.do`, `sau.da.de`). They are a hiatus
-in words whose base has a stressed, accented hiatus (`ru.i.no.so` from *ruína*,
-`pro.i.bir` from *proíbe*) or a morpheme seam (`re.u.nir`, `a.lu.i.men.to`). The
-spelling drops the base's accent, so no rule on the letters can see it.
+That permits the prefix boundary but does not require it. Infopédia often keeps it (`ci.ber.as.sé.di.o`) but not consistently, en.wiktionary rarely keeps it, and the Portal da Língua Portuguesa never does. The engine follows the Agreement's examples. The edge-case gold accepts both splits where a source gives each.
 
-`silabificador/data/stems.csv` lists the stems of the first class, with the
-columns `stem`, `split`, `base` and `source`. Each dot in a split is a point where a syllable
-must begin, and the stem matches anywhere in a word, so the row `ruin,ru.in`
-(base *ruína*) reaches `ar.ru.i.nar`, `ar.ru.i.na.do` and `ru.i.no.so`. Each
-stem is anchored tightly enough to miss words from another root: `ruidoso`, not
-`ruid`, because `drui.da` has no hiatus. The same file holds the words no rule
-reaches, as rows whose stem is the whole word: `flu.i.dez`, whose base keeps
-the diphthong (`flui.do`), and `ad.le.ri.a.no`, from the surname Adler.
+Some hiatus-or-diphthong choices are lexical. Mateus & d'Andrade (1998, p. 27) write that "the phonetic glides of the falling diphthongs are [-cons] segments and are lexically marked". Before the stress, `ai`, `au`, `ei`, `eu`, `oi` and `ui` are diphthongs in most words (`cui.da.do`, `sau.da.de`).
 
-`silabificador.morphology` covers two kinds of hiatus seam. The first is a
-listed verb stem before an `i`: some `-uir` and `-air` verbs
-(`dis.tri.bu.i.dor`), and the stem of *juízo* (`a.ju.i.zar`). The second is
-the `-idade` noun of an `-uo` or `-ue` adjective (`ar.du.i.da.de`). A seam
-outside these cases has no entry, so the engine writes `reu.nir`, and it
-writes `a.lui.men.to` because the stem of *aluir* is not in the list.
+They are a hiatus in words whose base has a stressed, accented hiatus (`ru.i.no.so` from *ruína*, `pro.i.bir` from *proíbe*) or a morpheme seam (`re.u.nir`, `a.lu.i.men.to`). The spelling drops the base's accent, so no rule on the letters can see it.
+
+`silabificador/data/stems.csv` lists the stems of the first class, with the columns `stem`, `split`, `base` and `source`. Each dot in a split is a point where a syllable must begin. The stem matches anywhere in a word, so the row `ruin,ru.in` (base *ruína*) reaches `ar.ru.i.nar`, `ar.ru.i.na.do` and `ru.i.no.so`. Each stem is anchored tightly enough to miss words from another root: `ruidoso`, not `ruid`, because `drui.da` has no hiatus. The same file holds the words no rule reaches. Their rows have the whole word as the stem: `flu.i.dez`, whose base keeps the diphthong (`flui.do`), and `ad.le.ri.a.no`, from the surname Adler.
+
+`silabificador.morphology` covers two kinds of hiatus seam. The first is a listed verb stem before an `i`: some `-uir` and `-air` verbs (`dis.tri.bu.i.dor`), and the stem of *juízo* (`a.ju.i.zar`). The second is the `-idade` noun of an `-uo` or `-ue` adjective (`ar.du.i.da.de`). A seam outside these cases has no entry, so the engine writes `reu.nir`, and it writes `a.lui.men.to` because the stem of *aluir* is not in the list.
 
 Foreign onsets are not in the inventory. Where Infopédia has `sof.twa.ri.zar`,
 the engine writes `soft.wa.ri.zar`, because `tw` is not a Portuguese onset. A few
 loanwords in the lexicon fail for this reason.
 
-An English silent `e` is not read either. The dictionaries transcribe no vowel
-for it inside a compound (Infopédia *software* [sɔˈftwɛr], *freeware*
-[friˈwɛr]), and en.wiktionary writes `soft.ware`, but the engine writes
-`soft.wa.re`. At the end of a word the transcriptions vary (Infopédia *site*
-[ˈsajt] and [ˈsajtə]), so no spelling rule decides it.
+An English silent `e` is not read either. The dictionaries transcribe no vowel for it inside a compound (Infopédia *software* [sɔˈftwɛr], *freeware* [friˈwɛr]). en.wiktionary writes `soft.ware`, but the engine writes `soft.wa.re`. At the end of a word the transcriptions vary (Infopédia *site* [ˈsajt] and [ˈsajtə]), so no spelling rule decides it.
 
 The engine counts these classes rather than hiding them: `python -m
 benchmark.report` prints every remaining failure bucketed by cause.
 
 ---
-[← API Reference](api.md) · [Index](index.md) · [Gold sets and method →](gold.md)
+[← API Reference](api.md) · [Home](index.md) · [Gold sets and method →](gold.md)
