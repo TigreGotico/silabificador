@@ -37,8 +37,6 @@ STRESS_MARKED: FrozenSet[str] = frozenset("áéíóúâêîôûàèìòù")
 #: a hiatus.
 NASAL_VOWELS: FrozenSet[str] = frozenset("ãõ")
 
-CONSONANTS: FrozenSet[str] = frozenset("bcdfghjklmnpqrstvwxyzçñ")
-
 #: Two letters spelling one consonant. They never split, because there is no
 #: boundary inside a single segment: fi.lho, chu.va, ba.nha.
 CONSONANT_DIGRAPHS: FrozenSet[str] = frozenset({"ch", "lh", "nh"})
@@ -71,26 +69,17 @@ FOREIGN_MARKS = re.compile(r"[kwyäöüë]|ck|sch|sh|th|ph|tz|eau|[bcdgt]$|ch$")
 _OBSTRUENTS = "pbtdcgfv"
 _LIQUIDS = "lr"
 
-#: Every complex onset Portuguese licenses -- obstruent + liquid, and nothing
-#: else. Membership here is the *whole* of the boundary rule for a consonant
-#: cluster: a cluster's final units go to the onset if and only if they are in
-#: this set. That single fact derives, with no further stipulation:
-#:
-#:   a.tle.ta   -- ``tl`` is a licit onset, so it does not split
-#:   pac.to     -- ``ct`` is not, so ``c`` is forced into the coda
-#:   car.ro     -- ``rr`` is not, so it splits; likewise ``ss``, ``sc``, ``xc``
-#:   abs.tra.ir -- ``tr`` is licit, ``str`` is not; ``bs`` is left in the coda
-#:
-#: There is no companion list of clusters that *must* split. A cluster splits
-#: precisely when it is not in this set, so stating which onsets exist states
-#: both.
+#: Every complex onset Portuguese licenses: obstruent + liquid, and nothing
+#: else. A cluster's final two units go to the onset if and only if they are in
+#: this set, so no list of clusters that must split is needed (see
+#: :mod:`silabificador.parser`: a.tle.ta, pac.to, car.ro, abs.tra.ir).
 COMPLEX_ONSETS: FrozenSet[str] = frozenset(
     o + liquid for o in _OBSTRUENTS for liquid in _LIQUIDS
 )
 
 #: Codas are deliberately *not* an inventory. Portuguese spelling admits a coda
 #: consonant wherever the following cluster is not a licit onset -- including
-#: learned and loan clusters (ap.to, rit.mo, ab.sur.do, sof.twa.re) that no
+#: learned and loan clusters (ap.to, rit.mo, ab.sur.do, soft.wa.re) that no
 #: closed native coda set would sanction. Constraining the onset is enough;
 #: constraining the coda as well would only reject words the dictionaries spell.
 
@@ -112,12 +101,3 @@ HIATUS_BEFORE = frozenset({"nh"})
 #: they leave the diphthong intact (pais, mais, de.pois, a.zuis), which is what
 #: makes ``pais``/``país`` fall out of the rules rather than out of a list.
 HIATUS_CODAS: FrozenSet[str] = frozenset("lmnrz")
-
-
-def is_vowel(unit: str) -> bool:
-    return unit in VOWELS
-
-
-def is_complex_onset(cluster: str) -> bool:
-    """Can ``cluster`` (2+ letters, digraphs already resolved) head a syllable?"""
-    return cluster in COMPLEX_ONSETS
