@@ -11,11 +11,7 @@ see: `docs/quickstart.md`, `docs/advanced.md`
 This page lists everything importable from `silabificador`. Signatures and
 return shapes match the implementation exactly.
 
-Every function gives the written division of a word. A pt-PT phonetic
-transcription can have one syllable fewer, where a post-tonic or pretonic
-*i*, *e* or *u* before a vowel is a glide: `syllabify("rádio")` gives
-`['rá', 'di', 'o']`, and the transcription can have two syllables. Stress
-placement counts the written syllables.
+Every function gives the written division of a word. A pt-PT phonetic transcription can have one syllable fewer, where a post-tonic or pretonic *i*, *e* or *u* before a vowel is a glide: `syllabify("rádio")` gives `['rá', 'di', 'o']`, and the transcription can have two syllables. Stress placement counts the written syllables.
 
 ## `syllabify`
 
@@ -113,15 +109,9 @@ from silabificador import stressed_indices
 stressed_indices(word: str) -> tuple[int, ...]
 ```
 
-Returns the index of every stressed syllable, the primary first. Every index
-counts written syllables. An ordinary
-word has one. A -zinho or -zito diminutive is a prosodic word of its own: the
-primary stress is on the suffix, and the stressed syllable of the base comes
-second. The base is the word without the suffix, with a final *n* read as *m*
-(*homenzinho* from *homem*), and it takes the usual stress rules. Two cases need
-a word list from `silabificador/data/diminutive_bases.json`: a base that loses its
-accent before the *z* (*cafezinho* from *café*, AO1990 Base XIII 2), and a base in
-*z* (*rapazinho* from *rapaz*, not *rapa* + *zinho*).
+Returns the index of every stressed syllable, the primary first. Every index counts written syllables. An ordinary word has one. A -zinho or -zito diminutive is a prosodic word of its own: the primary stress is on the suffix, and the stressed syllable of the base comes second.
+
+The base is the word without the suffix, with a final *n* read as *m* (*homenzinho* from *homem*), and it takes the usual stress rules. Two cases need a word list from `silabificador/data/diminutive_bases.json`: a base that loses its accent before the *z* (*cafezinho* from *café*, AO1990 Base XIII 2), and a base in *z* (*rapazinho* from *rapaz*, not *rapa* + *zinho*).
 
 The build scripts rebuild `mente_bases.json` and `diminutive_bases.json` from the tugalex word list. Run `python scripts/build_mente_bases.py --check` and `python scripts/build_diminutive_bases.py --check` to compare each committed table with a rebuild, and run the same commands without `--check` to write it.
 
@@ -198,4 +188,4 @@ reading them documents the rules directly.
 | `silabificador.stress` | which syllable bears the stress |
 
 ---
-[← Quickstart](quickstart.md) · [Index](index.md) · [Advanced →](advanced.md)
+[← Quickstart](quickstart.md) · [Home](index.md) · [Advanced →](advanced.md)

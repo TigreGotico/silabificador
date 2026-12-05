@@ -23,11 +23,7 @@ python scripts/stress_fragment.py --check  # exit 1 when the file is stale
 
 ## Written syllables
 
-The IR decision list runs on written syllables, and so does the stress of
-silabificador. A pt-PT phonetic transcription can have one syllable fewer than
-the written division, where an *i*, *e* or *u* before a vowel is a glide (*rádio*,
-*história*, *série*). The glide applies after stress placement, so the index of
-the fragment counts the written syllables that `syllabify` gives.
+The IR decision list runs on written syllables, and so does the stress of silabificador. A pt-PT phonetic transcription can have one syllable fewer than the written division, where an *i*, *e* or *u* before a vowel is a glide (*rádio*, *história*, *série*). The glide applies after stress placement, so the index of the fragment counts the written syllables that `syllabify` gives.
 
 ## Map
 
@@ -90,11 +86,7 @@ The names below are planned, not emitted.
 
 ## Parity test
 
-`tests/stress_reader.py` is a reader of the fragment. It applies only the eight
-keys of the map, with the semantics of the IR document, on written syllables.
-`tests/test_stress_export.py` compares its primary index with `stressed_index`
-on the 500 words of the syllable gold sample, the final-consonant stress rows,
-and a list of words for each class. The classes with a strict xfail are:
+`tests/stress_reader.py` is a reader of the fragment. It applies only the eight keys of the map, with the semantics of the IR document, on written syllables. `tests/test_stress_export.py` compares its primary index with `stressed_index` on the 500 words of the syllable gold sample, the final-consonant stress rows, and a list of words for each class. The classes with a strict xfail are:
 
 | Class | Cause |
 |---|---|
@@ -102,3 +94,6 @@ and a list of words for each class. The classes with a strict xfail are:
 | z-diminutive with an accented base | ordered rule |
 | Enclitic pronoun host | `compound_last` exception |
 | Listed unstressed word, such as *uma* or *pelas* | `cliticless` gives no stress where `stressed_index` gives an index |
+
+---
+[← Accuracy](accuracy.md) · [Home](index.md)

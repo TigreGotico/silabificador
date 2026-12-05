@@ -144,4 +144,4 @@ print([str(s) for s in analyze("guarda-chuva") if s.stressed])    # ['chu']
 - [gold.md](gold.md), the gold sets behind the accuracy scores
 
 ---
-[Index](index.md) · [API Reference →](api.md)
+[Home](index.md) · [API Reference →](api.md)
