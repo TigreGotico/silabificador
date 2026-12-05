@@ -57,14 +57,11 @@ class Grapheme:
 
 
 def _u_is_mute(word: str, index: int) -> bool:
-    """Is the ``u`` at ``index``, following q/g, part of the onset?
+    """Is the ``u`` at ``index``, after q/g, part of the onset?
 
-    Before another vowel it never heads a syllable: it is silent (*quero*,
-    *guerra*) or a glide in the onset (*quadro*, *água*), so ``qu``/``gu`` is one
-    consonant unit. Before a consonant it is a plain vowel: *a.gu.do* against
-    *guer.ra*. The pre-1990 trema (*agüentar*, *qüinqüenal*) marks the ``u`` as
-    pronounced, but it is still in the onset: AO90 Base XX 5 keeps ``gu`` and
-    ``qu`` with the following vowel whether the ``u`` is pronounced or not.
+    Before a vowel it is, so ``qu``/``gu`` is one consonant unit (*quero*,
+    *água*). Before a consonant it is a vowel (*a.gu.do*). AO90 Base XX 5 keeps
+    the onset even with the trema (*agüentar*).
     """
     return word[index] in "uü" and index + 1 < len(word) and word[index + 1] in VOWELS
 

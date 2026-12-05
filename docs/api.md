@@ -188,4 +188,4 @@ reading them documents the rules directly.
 | `silabificador.stress` | which syllable bears the stress |
 
 ---
-[← Quickstart](quickstart.md) · [Home](index.md) · [Advanced →](advanced.md)
+[← Prev](quickstart.md) · [Home](index.md) · [Next →](advanced.md)

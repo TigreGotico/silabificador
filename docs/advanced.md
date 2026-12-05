@@ -216,4 +216,4 @@ The engine counts these classes rather than hiding them: `python -m
 benchmark.report` prints every remaining failure bucketed by cause.
 
 ---
-[← API Reference](api.md) · [Home](index.md) · [Gold sets and method →](gold.md)
+[← Prev](api.md) · [Home](index.md) · [Next →](gold.md)
