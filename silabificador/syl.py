@@ -77,8 +77,9 @@ def stressed_indices(word: str) -> Tuple[int, ...]:
         (2, 1)
     """
     cleaned = word.strip().lower()
-    syllables = syllabify(cleaned)
-    primary = stressed_index(cleaned)
+    analyzed = analyze(cleaned)
+    syllables = [str(syllable) for syllable in analyzed]
+    primary = next((index for index, syllable in enumerate(analyzed) if syllable.stressed), 0)
     base = _stress.MENTE_BASES.get(cleaned) or _stress.diminutive_base(syllables, cleaned)
     if base is None:
         return (primary,)
