@@ -37,8 +37,6 @@ STRESS_MARKED: FrozenSet[str] = frozenset("áéíóúâêîôûàèìòù")
 #: a hiatus.
 NASAL_VOWELS: FrozenSet[str] = frozenset("ãõ")
 
-CONSONANTS: FrozenSet[str] = frozenset("bcdfghjklmnpqrstvwxyzçñ")
-
 #: Two letters spelling one consonant. They never split, because there is no
 #: boundary inside a single segment: fi.lho, chu.va, ba.nha.
 CONSONANT_DIGRAPHS: FrozenSet[str] = frozenset({"ch", "lh", "nh"})
@@ -103,12 +101,3 @@ HIATUS_BEFORE = frozenset({"nh"})
 #: they leave the diphthong intact (pais, mais, de.pois, a.zuis), which is what
 #: makes ``pais``/``país`` fall out of the rules rather than out of a list.
 HIATUS_CODAS: FrozenSet[str] = frozenset("lmnrz")
-
-
-def is_vowel(unit: str) -> bool:
-    return unit in VOWELS
-
-
-def is_complex_onset(cluster: str) -> bool:
-    """Can ``cluster`` (2+ letters, digraphs already resolved) head a syllable?"""
-    return cluster in COMPLEX_ONSETS
