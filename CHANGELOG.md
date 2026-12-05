@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.3.3a2](https://github.com/TigreGotico/silabificador/tree/2.3.3a2) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/silabificador/compare/2.3.3a1...2.3.3a2)
+
+**Merged pull requests:**
+
+- test: every xfail names an open issue [\#132](https://github.com/TigreGotico/silabificador/pull/132) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [2.3.3a1](https://github.com/TigreGotico/silabificador/tree/2.3.3a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/silabificador/compare/2.3.2a1...2.3.3a1)
