@@ -43,10 +43,10 @@ CLASSES = {
     "listed unstressed word": CLITIC_WORDS,
 }
 REASON = {
-    "listed final-consonant loanword": "no key matches a whole word before the ending test",
-    "z-diminutive": "an accent on the base wins as marked, and no key puts the primary on the suffix first",
-    "enclitic pronoun host": "compound_last has no enclitic exception",
-    "listed unstressed word": "cliticless gives no stress, stressed_index gives the only syllable",
+    "listed final-consonant loanword": "#127: no key matches a whole word before the ending test",
+    "z-diminutive": "#128: an accent on the base wins as marked, and no key puts the primary on the suffix first",
+    "enclitic pronoun host": "#129: compound_last has no enclitic exception",
+    "listed unstressed word": "#130: cliticless gives no stress, stressed_index gives the only syllable",
 }
 EXCLUDED = {w: cls for cls, words in CLASSES.items() for w in words}
 
