@@ -12,7 +12,7 @@ its own:
 """
 from __future__ import annotations
 
-from typing import List
+from typing import List, Tuple
 
 from . import stress as _stress
 from .parser import parse
@@ -58,7 +58,28 @@ def stressed_index(word: str) -> int:
 
     An empty word has no syllable, and returns ``0``.
     """
-    for index, syllable in enumerate(analyze(word)):
-        if syllable.stressed:
-            return index
-    return 0
+    return next((index for index, syllable in enumerate(analyze(word)) if syllable.stressed), 0)
+
+
+def stressed_indices(word: str) -> Tuple[int, ...]:
+    """Indices of every stressed syllable of ``word``, the primary first.
+
+    A -zinho or -zito diminutive or a listed -mente adverb has two: the suffix, then the
+    stress of its base.
+
+        >>> stressed_indices("casa")          # CA.sa
+        (0,)
+        >>> stressed_indices("mãozinha")      # MÃO.ZI.nha
+        (1, 0)
+        >>> stressed_indices("animalzinho")   # a.ni.MAL.ZI.nho
+        (3, 2)
+        >>> stressed_indices("cristãmente")   # cris.tã.MEN.te
+        (2, 1)
+    """
+    cleaned = word.strip().lower()
+    syllables = syllabify(cleaned)
+    primary = stressed_index(cleaned)
+    base = _stress.MENTE_BASES.get(cleaned) or _stress.diminutive_base(syllables, cleaned)
+    if base is None:
+        return (primary,)
+    return primary, min(stressed_index(base), len(syllables) - 3)

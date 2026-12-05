@@ -1,7 +1,17 @@
 # API Reference
 
+<!-- agent-hint
+covers: every public name with its signature and return shape
+source: `silabificador/__init__.py`, `silabificador/syllable.py`, `silabificador/stress.py`
+generated: no
+verify: python -I -c 'import re, silabificador as s; n = re.findall(r"^## \x60(\w+)\x60", open("docs/api.md").read(), re.M); assert sorted(n) == sorted(s.__all__)'
+see: `docs/quickstart.md`, `docs/advanced.md`
+-->
+
 This page lists everything importable from `silabificador`. Signatures and
 return shapes match the implementation exactly.
+
+Every function gives the written division of a word. A pt-PT phonetic transcription can have one syllable fewer, where a post-tonic or pretonic *i*, *e* or *u* before a vowel is a glide: `syllabify("rádio")` gives `['rá', 'di', 'o']`, and the transcription can have two syllables. Stress placement counts the written syllables.
 
 ## `syllabify`
 
@@ -80,12 +90,39 @@ stressed_index(word: str) -> int
 Returns the index of the syllable that carries the primary stress, or `0` for
 an empty word.
 
+The index counts written syllables, as `syllabify` gives them. In `rádio` it is `0`
+(`RÁ.di.o`), whatever the phonetic syllable count is.
+
 ```python
 from silabificador import stressed_index
 
 stressed_index("computador")   # 3   com.pu.ta.DOR
 stressed_index("casa")         # 0   CA.sa
 stressed_index("sílaba")       # 0   SÍ.la.ba
+```
+
+## `stressed_indices`
+
+```python
+from silabificador import stressed_indices
+
+stressed_indices(word: str) -> tuple[int, ...]
+```
+
+Returns the index of every stressed syllable, the primary first. Every index counts written syllables. An ordinary word has one. A -zinho or -zito diminutive is a prosodic word of its own: the primary stress is on the suffix, and the stressed syllable of the base comes second.
+
+The base is the word without the suffix, with a final *n* read as *m* (*homenzinho* from *homem*), and it takes the usual stress rules. Two cases need a word list from `silabificador/data/diminutive_bases.json`: a base that loses its accent before the *z* (*cafezinho* from *café*, AO1990 Base XIII 2), and a base in *z* (*rapazinho* from *rapaz*, not *rapa* + *zinho*).
+
+The build scripts rebuild `mente_bases.json` and `diminutive_bases.json` from the tugalex word list. Run `python scripts/build_mente_bases.py --check` and `python scripts/build_diminutive_bases.py --check` to compare each committed table with a rebuild, and run the same commands without `--check` to write it.
+
+```python
+stressed_indices("casa")        # (0,)         CA.sa
+stressed_indices("mãozinha")    # (1, 0)       MÃO.ZI.nha
+stressed_indices("animalzinho") # (3, 2)       a.ni.MAL.ZI.nho
+stressed_indices("homenzinho")  # (2, 0)       HO.men.ZI.nho
+stressed_indices("cafezinho")   # (2, 1)       ca.FE.ZI.nho
+stressed_indices("rapazinho")   # (2, 1)       ra.PA.ZI.nho
+stressed_indices("cozinha")     # (1,)         co.ZI.nha, not a diminutive
 ```
 
 ## `Syllable`
@@ -130,7 +167,7 @@ s.analyze("casa")           # [Syllable(onset='c', ...), ...]
 s.stressed_index("casa")    # 0
 ```
 
-A stateless wrapper with the three functions as methods. There is nothing to
+A stateless wrapper with the functions as methods. There is nothing to
 configure, and it loads no model.
 
 ## The layers
@@ -151,4 +188,4 @@ reading them documents the rules directly.
 | `silabificador.stress` | which syllable bears the stress |
 
 ---
-[← Quickstart](quickstart.md) · [Home](../README.md) · [Advanced →](advanced.md)
+[← Prev](quickstart.md) · [Home](index.md) · [Next →](advanced.md)

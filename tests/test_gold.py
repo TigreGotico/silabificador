@@ -67,7 +67,7 @@ def test_two_human_sources_that_agree_are_gold():
 
 def test_the_portal_is_generated_and_never_gold():
     # Infopédia and the Portal agree, but the Portal is a rule system: one
-    # human source is all the word has.
+    # reference source is all the word has.
     gold = gold_of([info("casa", "ca.sa"), portal("casa", "ca|sa")])
     assert not gold.agreement
     assert gold.infopedia_only == {"casa": frozenset({("ca", "sa")})}
@@ -111,7 +111,7 @@ def test_four_sources_record_support_four():
 
 def test_the_summary_counts_michaelis_only_words():
     gold = gold_of([michaelis("azia", "a.zi.a")])
-    assert "michaelis-only        1   one human source" in summary(gold)
+    assert "michaelis-only        1   one reference source" in summary(gold)
 
 
 def test_three_sources_record_support_three():

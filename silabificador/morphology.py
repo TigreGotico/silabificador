@@ -100,6 +100,7 @@ LATINATE_PREFIX_STEMS = {
     "sub": ("limin", "loc", "lig", "lunar", "lacustre", "lamelar", "lenhoso",
             "licenc", "licenç", "linh", "linear", "lux"),
 }
+_PREFIXES_LONGEST_FIRST = sorted(LATINATE_PREFIX_STEMS, key=len, reverse=True)
 
 # Not implemented, deliberately: the *productive* prefixes (ciber-, hiper-,
 # super-, inter-). Infopédia often keeps them intact -- ci.ber.as.sé.di.o,
@@ -117,6 +118,11 @@ LATINATE_PREFIX_STEMS = {
 #: dis.tri.bu.i.dor (*distribuir*), des.tru.i.ção (*destruir*), a.ju.i.zar
 #: (*juízo*), abs.tra.i.men.to (*abstrair*). Contrast *cuidado*, which has no
 #: seam and keeps its diphthong.
+#:
+#: Before a vowel the seam ``i`` is tonic, and AO90 Base X 1.º accents a tonic
+#: ``i`` "quando antecedidas de uma vogal com que não formam ditongo": imbuía,
+#: possuía. An unaccented ``i`` before a vowel is no seam, so the noun *imbuia*
+#: keeps its diphthong: im.bui.a (Priberam; VOP gives im.bu.i.a for Brazil).
 #:
 #: Matched anywhere in the word, so a prefixed derivative is covered for free:
 #: *redistribuidor* needs no entry of its own.
@@ -138,10 +144,6 @@ VOWEL_FINAL_STEMS = (
     "ju",
 )
 
-#: The suffixes that open with the ``i`` of the seam above.
-_VOCALIC_SUFFIXES = ("i",)
-
-
 #: Nouns in -idade from adjectives in -uo and -ue: ár.du.o gives ar.du.i.da.de,
 #: in.gé.nu.o gives in.ge.nu.i.da.de, té.nu.e gives te.nu.i.da.de. The ``u`` is a
 #: nucleus in the base: Mateus & d'Andrade (1998, p. 20) write that a [+high]
@@ -151,26 +153,50 @@ _VOCALIC_SUFFIXES = ("i",)
 #: base and keeps its ``u``, so the ``ui`` is two nuclei, as AO90 Base XX 4
 #: divides "flu-idez". A ``u`` after ``g`` or ``q`` is part of the onset and
 #: never a nucleus (AO90 Base XX 5), so con.ti.gui.da.de is not touched.
+_PLAIN_VOWELS = "aeiouãõâêô"
+
 _UO_IDADE = re.compile(r"(?<=[^gq]u)idades?$")
+
+#: Deverbal suffixes that open with ``i`` after the ``u`` of a verb in -uir:
+#: a.flu.i.men.to (*afluir*), in.flu.i.dor (*influir*), in.tu.i.ção (*intuir*).
+#: AO90 Base VIII 2 b) writes that in derivatives of words with a Latin ``ui``
+#: such as *fluido* and *gratuito* "as vogais grafadas *u* e *i* se separem:
+#: *fluídico,fluidez* (*u-i*)", and Base XX 4 divides "*flu-idez*" and
+#: "*flu-iu*". The suffix is anchored at the end of the word, so a root
+#: diphthong such as *cuidado* or *fluido* keeps its ``ui``. After ``g`` or
+#: ``q`` the ``u`` is part of the onset: ar.gui.ção.
+#:
+#: After the ``a`` or ``o`` of a verb in -air or -oer only -mento splits:
+#: Priberam prints de·ca·i·men·to and ca·i·men·to, Michaelis de·po·i·men·to,
+#: and AO90 Base XIV 1.º lists *depoimento* among words where an unstressed
+#: ``i`` follows "uma vogal da sílaba anterior". The same dictionaries print
+#: trai·dor and trai·ção, so -dor and -ção keep the diphthong there.
+_DEVERBAL_SEAM = re.compile(
+    r"(?<=[^gq]u)i(?:mentos?|ç(?:ão|ões)|dor(?:a|es|as)?|delas?"
+    r"|diç[oa]s?|douros?|tiv[oa]s?)$|(?<=[^gq][ao])imentos?$")
+
+#: Words that end like a -uir seam but have none: *circuição* comes from
+#: *circuito*, not from a verb, and Infopédia writes cir.cui.ção. *puimento*
+#: comes from *puir*, yet Infopédia writes pui.men.to beside pu.i.dou.ro, so no
+#: rule separates it from its family.
+_DIPHTHONG_KEPT = frozenset({"puimento", "circuição"})
 
 
 def _prefix_boundary(word: str) -> int:
     """Character offset of a prefix boundary, or 0 for none."""
-    for prefix in sorted(LATINATE_PREFIX_STEMS, key=len, reverse=True):
-        if not word.startswith(prefix):
-            continue
-        stem = word[len(prefix):]
-        if stem[:1] in _LIQUIDS and any(stem.startswith(s)
-                                        for s in LATINATE_PREFIX_STEMS[prefix]):
-            return len(prefix)
-        return 0
-
+    for prefix in _PREFIXES_LONGEST_FIRST:
+        if word.startswith(prefix):
+            stem = word[len(prefix):]
+            if stem[:1] in _LIQUIDS and stem.startswith(LATINATE_PREFIX_STEMS[prefix]):
+                return len(prefix)
+            return 0
     return 0
 
 
 def _seam_boundary(word: str) -> int:
     """Character offset of a stem/suffix seam that forces a hiatus, or 0."""
-    suffix = _UO_IDADE.search(word)
+    suffix = _UO_IDADE.search(word) or (
+        word not in _DIPHTHONG_KEPT and _DEVERBAL_SEAM.search(word))
     if suffix:
         return suffix.start()
     for stem in VOWEL_FINAL_STEMS:
@@ -178,7 +204,10 @@ def _seam_boundary(word: str) -> int:
         if start < 0:
             continue
         end = start + len(stem)
-        if any(word[end:].startswith(s) for s in _VOCALIC_SUFFIXES) and len(word) > end + 1:
+        after = word[end + 1:end + 2]
+        if word.startswith("i", end) and after and after not in _PLAIN_VOWELS:
+            return end
+        if word.startswith("í", end):
             return end
     return 0
 
