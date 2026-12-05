@@ -153,6 +153,11 @@ LOANWORD_OXYTONES = frozenset(
     )
 )
 
+#: Latin loans in -us that keep the paroxytone stress of Latin. Their pt-PT IPA in the
+#: pronunciation lexicon is ``ˈkɔrpuʃ``, ``ˈkãpuʃ``, ``ˈɔpuʃ``, ``ˈlɔkuʃ`` and ``ˈstatuʃ``.
+#: No rule on ``-us`` holds: ``autobus`` is oxytone.
+LATIN_PAROXYTONES = frozenset({"corpus", "campus", "opus", "locus", "status"})
+
 #: The clitic pronouns: Cunha & Cintra's "me, te, se, o, a, lhe, nos, vos, os,
 #: as, lhes e suas combinações: mo, to, lho"; the forms lo(s), la(s) that AO90
 #: Base VIII 1 b) calls "pronomes clíticos"; no, na, nos, nas after a nasal
@@ -283,6 +288,8 @@ def _stressed_in(syllables: Sequence[str], word: str) -> int:
     if accent is not None:
         return accent  # 1. ACCENT, 2. TILDE
 
+    if word.lower() in LATIN_PAROXYTONES:
+        return len(syllables) - 2
     if word.lower() in LOANWORD_OXYTONES:
         return len(syllables) - 1
 
