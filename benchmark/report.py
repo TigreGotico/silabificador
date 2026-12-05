@@ -96,6 +96,33 @@ def _row(name: str, correct: int, total: int) -> str:
 RESULTS = os.path.join(os.path.dirname(__file__), "results.json")
 
 
+#: Language tag, support, syllabification, stress. The order follows the docs standard.
+LANGUAGES = (
+    ("pt-PT", "supported", "yes", "yes"),
+    ("pt-BR", "supported", "yes", "yes, not scored"),
+    ("es-CO", "not supported", "no", "no"),
+    ("fr-FR", "not supported", "no", "no"),
+    ("it-IT", "not supported", "no", "no"),
+    ("de-DE", "not supported", "no", "no"),
+    ("nl-NL", "not supported", "no", "no"),
+    ("da-DK", "not supported", "no", "no"),
+    ("kab", "not supported", "no", "no"),
+    ("hi-IN", "not supported", "no", "no"),
+    ("bn-IN", "not supported", "no", "no"),
+    ("mwr", "not supported", "no", "no"),
+)
+
+
+def language_table(stress_words: int) -> List[str]:
+    """Markdown rows of ``LANGUAGES``; the stress gold column holds its word count."""
+    rows = ["| language | support | syllabification | stress | stress gold |",
+            "|---|---|---|---|---|"]
+    for tag, support, syllables, stress in LANGUAGES:
+        gold = f"{stress_words:,} words" if stress == "yes" else "none"
+        rows.append(f"| {tag} | {support} | {syllables} | {stress} | {gold} |")
+    return rows
+
+
 def render_markdown(results: dict) -> str:
     """The ``docs/accuracy.md`` page for the scores in ``results``.
 
@@ -124,11 +151,11 @@ def render_markdown(results: dict) -> str:
         "",
         "## Scope",
         "",
-        "The engine is for Portuguese only. The stress score uses pt-PT gold only.",
-        "The syllabification gold mixes pt-PT and pt-BR dictionaries and gives",
-        "no score per lect. The engine has no gold and no score for pt-BR stress",
-        "or for other languages (es-CO, fr-FR, it-IT, de-DE, nl-NL, da-DK, kab,",
-        "hi-IN, bn-IN, mwr).",
+        "The engine reads Portuguese only and has no language argument.",
+        "The stress gold is the pt-PT Infopédia IPA. The syllabification gold",
+        "mixes pt-PT and pt-BR dictionaries and gives no score per lect.",
+        "",
+        *language_table(results["stress"][1]),
         "",
         "## Syllabification",
         "",
