@@ -265,20 +265,13 @@ def is_mente(syllables: Sequence[str], word: str) -> bool:
     return len(syllables) > 2 and word.lower().endswith("mente")
 
 
-def _suffix_takes_stress(syllables: Sequence[str], word: str) -> bool:
-    """A suffix, -mente or a z-diminutive, that takes the primary stress.
-
-    The accent or tilde of the base does not: cristãmente, órfãzinha.
-    """
-    return is_mente(syllables, word) or _is_zinho(syllables, word)
-
-
 def _stressed_in(syllables: Sequence[str], word: str) -> int:
     """Index of the stressed syllable of a *single* word (not a compound)."""
     if len(syllables) <= 1:
         return 0
 
-    if _suffix_takes_stress(syllables, word):
+    # The suffix takes the primary, not the accent or tilde of the base: cristãmente, órfãzinha.
+    if is_mente(syllables, word) or _is_zinho(syllables, word):
         return len(syllables) - 2  # Infopedia puts the primary on zi, men
 
     accent = _accent_index(syllables)
@@ -362,13 +355,8 @@ def diminutive_base(syllables: Sequence[str], word: str) -> Optional[str]:
     stem = word[:match.start()]
     # rapazinho is rapaz + inho or rapa + zinho; a listed -a noun with a feminine
     # suffix (carta + zinha) is not a z-final base.
-    if stem + "z" in Z_FINAL and not _gender_fits(stem, match.group(1)):
+    if stem + "z" in Z_FINAL and not (stem in NOUN_STEMS and match.group(1).startswith("inha")):
         return stem + "z"
     if stem in ACCENTED_BASES:
         return ACCENTED_BASES[stem]
     return stem[:-1] + "m" if stem.endswith("n") else stem
-
-
-def _gender_fits(stem: str, suffix: str) -> bool:
-    """Whether the stem is a word in -a and the suffix is feminine."""
-    return stem in NOUN_STEMS and suffix.startswith("inha")
