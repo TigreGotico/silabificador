@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.3.4a2](https://github.com/TigreGotico/silabificador/tree/2.3.4a2) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/silabificador/compare/2.3.4a1...2.3.4a2)
+
+**Merged pull requests:**
+
+- refactor: trim docstrings and comments, fix docs footers [\#135](https://github.com/TigreGotico/silabificador/pull/135) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [2.3.4a1](https://github.com/TigreGotico/silabificador/tree/2.3.4a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/silabificador/compare/2.3.3a2...2.3.4a1)
@@ -404,10 +412,6 @@
 ## [2.1.0a1](https://github.com/TigreGotico/silabificador/tree/2.1.0a1) (2026-07-14)
 
 [Full Changelog](https://github.com/TigreGotico/silabificador/compare/2.0.0a1...2.1.0a1)
-
-**Merged pull requests:**
-
-- feat: assign primary and secondary stress [\#13](https://github.com/TigreGotico/silabificador/pull/13) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [2.0.0a1](https://github.com/TigreGotico/silabificador/tree/2.0.0a1) (2026-07-14)
 
