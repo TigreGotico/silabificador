@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.0.0a2](https://github.com/TigreGotico/silabificador/tree/3.0.0a2) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/silabificador/compare/3.0.0a1...3.0.0a2)
+
+**Merged pull requests:**
+
+- docs: language table with a test against the gold files [\#141](https://github.com/TigreGotico/silabificador/pull/141) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.0.0a1](https://github.com/TigreGotico/silabificador/tree/3.0.0a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/silabificador/compare/2.3.4a2...3.0.0a1)
@@ -400,10 +408,6 @@
 ## [2.1.1a2](https://github.com/TigreGotico/silabificador/tree/2.1.1a2) (2026-10-29)
 
 [Full Changelog](https://github.com/TigreGotico/silabificador/compare/2.1.1a1...2.1.1a2)
-
-**Merged pull requests:**
-
-- test: load the benchmark harness by path, not through sys.path [\#17](https://github.com/TigreGotico/silabificador/pull/17) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [2.1.1a1](https://github.com/TigreGotico/silabificador/tree/2.1.1a1) (2026-07-30)
 
