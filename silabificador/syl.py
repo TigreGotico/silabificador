@@ -64,7 +64,7 @@ def stressed_index(word: str) -> int:
 def stressed_indices(word: str) -> Tuple[int, ...]:
     """Indices of every stressed syllable of ``word``, the primary first.
 
-    A -zinho diminutive or a listed -mente adverb has two: the suffix, then the
+    A -zinho or -zito diminutive or a listed -mente adverb has two: the suffix, then the
     stress of its base.
 
         >>> stressed_indices("casa")          # CA.sa

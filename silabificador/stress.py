@@ -200,7 +200,7 @@ WORD_BOUNDARIES = "- "
 def _elements(word: str) -> List[str]:
     """The words inside a compound, in order, without their apostrophes.
 
-    *guarda-chuva* gives two; d'Os gives *dos*, by AO90 Base XVIII 1 a), which
+    *guarda-chuva* gives two; d'os gives *dos*, by AO90 Base XVIII 1 a), which
     calls apostrophe cisions "análogas" to "a Os" = "aos".
     """
     parts, current = [], ""
@@ -360,8 +360,8 @@ def diminutive_base(syllables: Sequence[str], word: str) -> Optional[str]:
     word = word.lower()
     match = DIMINUTIVE_Z.search(word)
     stem = word[:match.start()]
-    # rapazinho is rapaz + inho or rapa + zinho; a -a stem with a feminine suffix
-    # (carta + zinha) is never a z-final base.
+    # rapazinho is rapaz + inho or rapa + zinho; a listed -a noun with a feminine
+    # suffix (carta + zinha) is not a z-final base.
     if stem + "z" in Z_FINAL and not _gender_fits(stem, match.group(1)):
         return stem + "z"
     if stem in ACCENTED_BASES:

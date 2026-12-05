@@ -61,7 +61,8 @@ def _u_is_mute(word: str, index: int) -> bool:
 
     Before a vowel it is, so ``qu``/``gu`` is one consonant unit (*quero*,
     *água*). Before a consonant it is a vowel (*a.gu.do*). AO90 Base XX 5 keeps
-    the onset even with the trema (*agüentar*).
+    ``gu`` and ``qu`` with the following vowel whether the ``u`` is pronounced
+    or not, so the pre-1990 trema (*agüentar*) changes nothing.
     """
     return word[index] in "uü" and index + 1 < len(word) and word[index + 1] in VOWELS
 
