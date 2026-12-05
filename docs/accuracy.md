@@ -57,4 +57,4 @@ The engine reads no IPA.
 
 
 ---
-[← Gold sets and method](gold.md) · [Index](index.md)
+[← Prev](gold.md) · [Home](index.md) · [Next →](stress_export.md)

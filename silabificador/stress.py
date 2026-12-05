@@ -198,13 +198,10 @@ WORD_BOUNDARIES = "- "
 
 
 def _elements(word: str) -> List[str]:
-    """The words inside a compound, in order.
+    """The words inside a compound, in order, without their apostrophes.
 
-    *guarda-chuva* is two of them; *chapéu de chuva* is three. A simple word is
-    one, which is the ordinary case and needs no special handling. An element
-    is spelled without its apostrophes, so d'os is *dos*. Base XVIII 1 a) reads
-    the dissolution "a Os" as "aos" and calls the apostrophe cisions
-    "análogas", so d'Os reads *dos* by that analogy.
+    *guarda-chuva* gives two; d'os gives *dos*, by AO90 Base XVIII 1 a), which
+    calls apostrophe cisions "análogas" to "a Os" = "aos".
     """
     parts, current = [], ""
     for char in word:
@@ -301,13 +298,10 @@ def _stressed_in(syllables: Sequence[str], word: str) -> int:
 
 
 def marks(syllables: Sequence[Syllable], word: str) -> Tuple[Set[int], Set[int]]:
-    """The indices of the primary and the secondary stressed syllables of ``word``.
+    """Indices of the primary and the secondary stressed syllables of ``word``.
 
-    Exactly one syllable is primary-stressed. In a compound, every element that
-    is not a clitic is a stress domain of its own: the last one keeps the primary
-    stress and the earlier ones are marked secondary. A pronoun hyphenated after
-    a verb is an enclitic: it is not a stress domain, and the primary stays on
-    the verb.
+    Each non-clitic element of a compound is a stress domain. The last keeps the
+    primary stress and the earlier ones are secondary.
     """
     texts = [s.surface for s in syllables]
     groups = _groups(texts)
@@ -359,22 +353,15 @@ def stressed_index(syllables: Sequence[str], word: str) -> int:
 
 
 def diminutive_base(syllables: Sequence[str], word: str) -> Optional[str]:
-    """The base of a z-diminutive, or None: homenzinho -> homem, cafezinho -> café.
-
-    A final m is spelled n before the suffix. A word in a vowel plus z takes the
-    suffix without a linking z (rapaz + inho), so rapazinho splits two ways, rapa +
-    zinho or rapaz + inho. The z-final reading wins when stem + z is in
-    ``Z_FINAL``, unless the stem is a word in -a and the suffix is feminine (carta +
-    zinha, not cartaz + inha: -a and -inha are feminine). An -o stem never
-    blocks the z-final reading (velozinho = veloz + inho). Otherwise an oxytone base
-    that lost its accent before the z gets it back.
-    """
+    """The base of a z-diminutive, or None: homenzinho -> homem, cafezinho -> café."""
     texts = [s.rstrip(SEPARATORS) for s in syllables]
     if len(_elements(word)) != 1 or not _is_zinho(texts, word):
         return None
     word = word.lower()
     match = DIMINUTIVE_Z.search(word)
     stem = word[:match.start()]
+    # rapazinho is rapaz + inho or rapa + zinho; a listed -a noun with a feminine
+    # suffix (carta + zinha) is not a z-final base.
     if stem + "z" in Z_FINAL and not _gender_fits(stem, match.group(1)):
         return stem + "z"
     if stem in ACCENTED_BASES:

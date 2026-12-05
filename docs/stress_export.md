@@ -96,4 +96,4 @@ The names below are planned, not emitted.
 | Listed unstressed word, such as *uma* or *pelas* | `cliticless` gives no stress where `stressed_index` gives an index |
 
 ---
-[← Accuracy](accuracy.md) · [Home](index.md)
+[← Prev](accuracy.md) · [Home](index.md)

@@ -73,4 +73,4 @@ python -m benchmark.report
 ```
 
 ---
-[← Advanced](advanced.md) · [Home](index.md) · [Accuracy →](accuracy.md)
+[← Prev](advanced.md) · [Home](index.md) · [Next →](accuracy.md)
