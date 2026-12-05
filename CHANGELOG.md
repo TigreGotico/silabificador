@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.0.0a1](https://github.com/TigreGotico/silabificador/tree/3.0.0a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/silabificador/compare/2.3.4a2...3.0.0a1)
+
+**Breaking changes:**
+
+- refactor!: simplify the code [\#138](https://github.com/TigreGotico/silabificador/pull/138) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [2.3.4a2](https://github.com/TigreGotico/silabificador/tree/2.3.4a2) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/silabificador/compare/2.3.4a1...2.3.4a2)
@@ -400,10 +408,6 @@
 ## [2.1.1a1](https://github.com/TigreGotico/silabificador/tree/2.1.1a1) (2026-07-30)
 
 [Full Changelog](https://github.com/TigreGotico/silabificador/compare/2.1.0...2.1.1a1)
-
-**Merged pull requests:**
-
-- docs: rewrite README in Simplified Technical English [\#15](https://github.com/TigreGotico/silabificador/pull/15) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [2.1.0](https://github.com/TigreGotico/silabificador/tree/2.1.0) (2026-07-16)
 
