@@ -99,7 +99,7 @@ RESULTS = os.path.join(os.path.dirname(__file__), "results.json")
 #: Language tag, support, syllabification, stress. The order follows the docs standard.
 LANGUAGES = (
     ("pt-PT", "supported", "yes", "yes"),
-    ("pt-BR", "syllabification only", "yes", "no"),
+    ("pt-BR", "supported", "yes", "yes, not scored"),
     ("es-CO", "not supported", "no", "no"),
     ("fr-FR", "not supported", "no", "no"),
     ("it-IT", "not supported", "no", "no"),

@@ -22,7 +22,7 @@ mixes pt-PT and pt-BR dictionaries and gives no score per lect.
 | language | support | syllabification | stress | stress gold |
 |---|---|---|---|---|
 | pt-PT | supported | yes | yes | 81,225 words |
-| pt-BR | syllabification only | yes | no | none |
+| pt-BR | supported | yes | yes, not scored | none |
 | es-CO | not supported | no | no | none |
 | fr-FR | not supported | no | no | none |
 | it-IT | not supported | no | no | none |

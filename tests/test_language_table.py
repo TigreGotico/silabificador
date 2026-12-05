@@ -4,6 +4,8 @@ from pathlib import Path
 
 from tests.test_accuracy_page import PAGE
 
+from silabificador import stressed_index
+
 from benchmark import stress_gold
 from benchmark.report import LANGUAGES, RESULTS
 
@@ -14,7 +16,7 @@ TAGS = ["pt-PT", "pt-BR", "es-CO", "fr-FR", "it-IT", "de-DE", "nl-NL", "da-DK",
 
 
 def _page_rows():
-    rows = re.findall(r"^\| ([\w-]+) \| ([^|]+) \| (yes|no) \| (yes|no) \| ([^|]+) \|$",
+    rows = re.findall(r"^\| ([\w-]+) \| ([^|]+) \| (yes|no) \| (yes|no|yes, not scored) \| ([^|]+) \|$",
                       PAGE.read_text(encoding="utf-8"), re.M)
     return {tag: (support, syl, stress, gold) for tag, support, syl, stress, gold in rows}
 
@@ -41,6 +43,11 @@ def test_a_stress_row_exists_exactly_where_stress_gold_is_shipped():
 def test_only_portuguese_rows_are_supported():
     page = _page_rows()
     assert [t for t, row in page.items() if row[1] == "yes"] == ["pt-PT", "pt-BR"]
-    assert {row[0] for t, row in page.items() if t in ("pt-PT", "pt-BR")} == {
-        "supported", "syllabification only"}
+    assert {row[0] for t, row in page.items() if t in ("pt-PT", "pt-BR")} == {"supported"}
+    assert page["pt-BR"][2] == "yes, not scored"
     assert {row[0] for t, row in page.items() if t not in ("pt-PT", "pt-BR")} == {"not supported"}
+
+
+def test_stress_of_pt_br_words_is_correct():
+    expected = {"econômico": 2, "fenômeno": 1, "ônibus": 0, "bebê": 1, "tênis": 0, "sinônimo": 1}
+    assert {w: stressed_index(w) for w in expected} == expected
