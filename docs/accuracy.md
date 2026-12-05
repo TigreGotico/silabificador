@@ -15,11 +15,24 @@ Do not edit this page by hand. The gold and the method are described in
 
 ## Scope
 
-The engine is for Portuguese only. The stress score uses pt-PT gold only.
-The syllabification gold mixes pt-PT and pt-BR dictionaries and gives
-no score per lect. The engine has no gold and no score for pt-BR stress
-or for other languages (es-CO, fr-FR, it-IT, de-DE, nl-NL, da-DK, kab,
-hi-IN, bn-IN, mwr).
+The engine reads Portuguese only and has no language argument.
+The stress gold is the pt-PT Infopédia IPA. The syllabification gold
+mixes pt-PT and pt-BR dictionaries and gives no score per lect.
+
+| language | support | syllabification | stress | stress gold |
+|---|---|---|---|---|
+| pt-PT | supported | yes | yes | 81,225 words |
+| pt-BR | syllabification only | yes | no | none |
+| es-CO | not supported | no | no | none |
+| fr-FR | not supported | no | no | none |
+| it-IT | not supported | no | no | none |
+| de-DE | not supported | no | no | none |
+| nl-NL | not supported | no | no | none |
+| da-DK | not supported | no | no | none |
+| kab | not supported | no | no | none |
+| hi-IN | not supported | no | no | none |
+| bn-IN | not supported | no | no | none |
+| mwr | not supported | no | no | none |
 
 ## Syllabification
 
