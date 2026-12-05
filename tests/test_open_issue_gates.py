@@ -26,8 +26,31 @@ def test_reino_keeps_rei_in_one_syllable():
     assert syllabify("reino") == ["rei", "no"]
 
 
-@pytest.mark.xfail(
-    strict=True, raises=AssertionError, reason="#106: Latin -us loans take final stress (corpus)"
+# pt-PT IPA of the Infopédia-linked rows of TigreGotico/portuguese-unified-pronunciation-lexicon
+# (train.parquet, revision 23898e1437dc77e84681bb7ce5580a9b3e2d04ba): corpus ˈkɔrpuʃ,
+# campus ˈkãpuʃ, opus ˈɔpuʃ, locus ˈlɔkuʃ, status ˈstatuʃ. The stress is on the first syllable.
+@pytest.mark.parametrize(
+    "word, index",
+    [("corpus", 0), ("campus", 0), ("opus", 0), ("locus", 0), ("status", 0)],
 )
-def test_corpus_is_paroxytone():
-    assert stressed_index("corpus") == 0
+def test_latin_us_loans_are_penultimate(word, index):
+    assert stressed_index(word) == index
+
+
+# Controls: the pt-PT IPA of the same lexicon gives final stress for autobus (awtɔˈbuʃ)
+# and airbus (ɛrˈbaz); the written accent fixes the stress of vírus (ˈviruʃ), bónus (ˈbɔnuʃ),
+# lápis (ˈlapiʃ) and oásis (ɔˈaziʃ, the second of two readings); grátis has ˈɡratiʃ.
+@pytest.mark.parametrize(
+    "word, index",
+    [
+        ("autobus", 2),
+        ("airbus", 2),
+        ("vírus", 0),
+        ("bónus", 0),
+        ("lápis", 0),
+        ("grátis", 0),
+        ("oásis", 1),
+    ],
+)
+def test_other_us_and_is_words_keep_their_stress(word, index):
+    assert stressed_index(word) == index
