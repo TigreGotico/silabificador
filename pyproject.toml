@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=42", "wheel"]
+requires = ["setuptools>=77.0.3", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,13 +7,14 @@ name = "silabificador"
 dynamic = ["version"]
 description = "A lightweight, dependency-free Portuguese syllabifier built on hand-crafted rules"
 readme = "README.md"
-license = { text = "MIT" }
+# MIT: the code. CC-BY-NC-SA-4.0: the Infopédia data.
+license = "MIT AND CC-BY-NC-SA-4.0"
+license-files = ["LICENSE", "silabificador/data/LICENSE.*"]
 authors = [{ name = "JarbasAi", email = "jarbasai@mailfence.com" }]
 requires-python = ">=3.11"
 keywords = ["portuguese", "syllabifier", "syllabification", "phonetics", "nlp", "tts"]
 classifiers = [
     "Programming Language :: Python :: 3",
-    "License :: OSI Approved :: MIT License",
     "Intended Audience :: Developers",
     "Topic :: Software Development :: Libraries :: Python Modules",
     "Topic :: Text Processing :: Linguistic",
@@ -32,7 +33,7 @@ where = ["."]
 include = ["silabificador*"]
 
 [tool.setuptools.package-data]
-silabificador = ["data/*.csv", "data/*.json"]
+silabificador = ["data/*.csv", "data/*.json", "data/LICENSE.*"]
 
 [tool.setuptools.dynamic]
 version = { attr = "silabificador.version.VERSION_STR" }
