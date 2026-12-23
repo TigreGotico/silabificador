@@ -1,0 +1,13 @@
+Some data in this directory comes from Infopédia
+(https://www.infopedia.pt/), the dictionary of Porto Editora:
+
+- loanword_stress.json: all rows.
+- stems.csv: the splits whose source column names Infopédia.
+
+Porto Editora holds the rights to the dictionary and gave no licence for this
+copy. The label of this data is
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+(CC BY-NC-SA 4.0): https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+The label gives no permission from Porto Editora. A commercial use of the data
+needs its permission.

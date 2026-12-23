@@ -49,4 +49,13 @@ print(stressed_index("sílaba"))    # 0
 
 ## License
 
-MIT License
+The code is MIT. See [`LICENSE`](LICENSE).
+
+The package also holds data from Infopédia, the dictionary of Porto Editora: the
+loanword stress list and some splits of the stem list. The label of this data is
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): no
+commercial use, and a changed version keeps the same licence. Porto Editora holds
+the rights to the dictionary and gave no licence for this copy. The label gives no
+permission from Porto Editora, and a commercial use of its data needs its
+permission. [`LICENSE.infopedia`](https://github.com/TigreGotico/silabificador/blob/dev/silabificador/data/LICENSE.infopedia)
+names the files.
