@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.0.1a1](https://github.com/TigreGotico/silabificador/tree/3.0.1a1) (2026-12-23)
+
+[Full Changelog](https://github.com/TigreGotico/silabificador/compare/3.0.0a2...3.0.1a1)
+
+**Merged pull requests:**
+
+- fix: label the Infopédia data CC BY-NC-SA 4.0 [\#144](https://github.com/TigreGotico/silabificador/pull/144) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.0.0a2](https://github.com/TigreGotico/silabificador/tree/3.0.0a2) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/silabificador/compare/3.0.0a1...3.0.0a2)
@@ -400,10 +408,6 @@
 ## [2.1.1a3](https://github.com/TigreGotico/silabificador/tree/2.1.1a3) (2026-11-02)
 
 [Full Changelog](https://github.com/TigreGotico/silabificador/compare/2.1.1a2...2.1.1a3)
-
-**Merged pull requests:**
-
-- docs: cite AO1990 Base XIII for the accent dropped in derived words [\#19](https://github.com/TigreGotico/silabificador/pull/19) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [2.1.1a2](https://github.com/TigreGotico/silabificador/tree/2.1.1a2) (2026-10-29)
 
