@@ -1,7 +1,7 @@
 """Stress assignment."""
 import pytest
 
-from silabificador import analyze, stress, stressed_index, syllabify
+from silabificador import analyze, stress, stressed_index, stressed_indices, syllabify
 
 
 def marked(word):
@@ -55,6 +55,20 @@ def test_a_tilde_carries_stress_when_no_other_accent_does(word, expected):
     ("comuns", 1),        # -uns
 ])
 def test_ending_puts_the_stress_last(word, expected):
+    assert stressed_index(word) == expected
+
+
+@pytest.mark.parametrize("word,expected", [
+    # Formulário Ortográfico 1943, 9.: "O y, que é substituído pelo i". Figueiredo
+    # 1913 sends each old spelling to its i form, whose stress is last.
+    ("Paraguay", 2),      # pa.ra.GUAY, as Paraguai
+    ("Uruguay", 2),       # u.ru.GUAY, as Uruguai
+    ("Piauhy", 2),        # pi.au.HY, as Piauí
+    # Figueiredo 1913 writes the paroxytones with an accent, so the bare -y is last.
+    ("Júry", 0),
+    ("jury", 1),
+])
+def test_a_final_y_stresses_like_a_final_i(word, expected):
     assert stressed_index(word) == expected
 
 
@@ -247,7 +261,6 @@ def test_a_compound_without_an_enclitic_keeps_its_stress(word, expected):
 
 @pytest.mark.parametrize("word,expected", [
     ("sòmente", "(sò).MEN.te"),
-    ("cafèzinho", "ca.(fè).ZI.nho"),
 ])
 def test_the_pre_1990_grave_marks_a_secondary_stress(word, expected):
     # The only explicit signal of secondary stress Portuguese spelling ever had.
@@ -269,3 +282,144 @@ def test_exactly_one_syllable_carries_the_primary_stress():
 def test_stress_does_not_alter_the_word():
     for word in ("guarda-chuva", "sòmente", "coração", "pau-d'água"):
         assert "".join(syllabify(word)) == word.lower()
+
+
+@pytest.mark.parametrize("word,syllables,indices", [
+    ("mãozinha", ["mão", "zi", "nha"], (1, 0)),
+    ("pãozinho", ["pão", "zi", "nho"], (1, 0)),
+    ("irmãozinho", ["ir", "mão", "zi", "nho"], (2, 1)),
+    ("cãozito", ["cão", "zi", "to"], (1, 0)),
+    ("avózinha", ["a", "vó", "zi", "nha"], (2, 1)),
+    ("bebézinho", ["be", "bé", "zi", "nho"], (2, 1)),
+    ("homenzinho", ["ho", "men", "zi", "nho"], (2, 0)),
+    ("viagenzinha", ["vi", "a", "gen", "zi", "nha"], (3, 1)),
+    ("boazinha", ["bo", "a", "zi", "nha"], (2, 0)),
+    ("pobrezinho", ["po", "bre", "zi", "nho"], (2, 0)),
+    ("mesazinha", ["me", "sa", "zi", "nha"], (2, 0)),
+    ("casazinha", ["ca", "sa", "zi", "nha"], (2, 0)),
+    ("livrozinho", ["li", "vro", "zi", "nho"], (2, 0)),
+    ("pontezinho", ["pon", "te", "zi", "nho"], (2, 0)),
+    ("animalzinho", ["a", "ni", "mal", "zi", "nho"], (3, 2)),
+    ("mulherzinha", ["mu", "lher", "zi", "nha"], (2, 1)),
+    ("pezinho", ["pe", "zi", "nho"], (1, 0)),
+    ("florzinha", ["flor", "zi", "nha"], (1, 0)),
+    ("azinha", ["a", "zi", "nha"], (1,)),
+    ("azinhos", ["a", "zi", "nhos"], (1,)),
+    ("mezinha", ["me", "zi", "nha"], (1,)),
+    ("buzinha", ["bu", "zi", "nha"], (1,)),
+    ("quartzito", ["quart", "zi", "to"], (1,)),
+    ("quartzitos", ["quart", "zi", "tos"], (1,)),
+    ("pezito", ["pe", "zi", "to"], (1, 0)),
+    ("jardinzinho", ["jar", "din", "zi", "nho"], (2, 1)),
+    ("cozinha", ["co", "zi", "nha"], (1,)),
+    ("vizinho", ["vi", "zi", "nho"], (1,)),
+    ("comezinho", ["co", "me", "zi", "nho"], (2,)),
+    ("monazita", ["mo", "na", "zi", "ta"], (2,)),
+    ("pequeninho", ["pe", "que", "ni", "nho"], (2,)),
+    ("pequenito", ["pe", "que", "ni", "to"], (2,)),
+    ("pequenininho", ["pe", "que", "ni", "ni", "nho"], (3,)),
+    ("casa", ["ca", "sa"], (0,)),
+])
+def test_stressed_indices_and_the_primary_of_a_zinho_diminutive(word, syllables, indices):
+    assert syllabify(word) == syllables
+    assert stressed_indices(word) == indices
+    assert stressed_index(word) == indices[0]
+
+
+@pytest.mark.parametrize("word,indices", [
+    ("cafezinho", (2, 1)),   # base café: AO1990 Base XIII 2 drops the accent before -z-
+    ("bebezinho", (2, 1)),
+    ("avozinha", (2, 1)),
+    ("rapazinho", (2, 1)),   # rapaz + inho, not rapa + zinho
+    ("rapazito", (2, 1)),
+    ("rapazinhos", (2, 1)),
+    ("narizinho", (2, 1)),
+    ("luzinha", (1, 0)),
+    ("vozinha", (1, 0)),
+    ("cruzinha", (1, 0)),
+    ("cartazinho", (2, 1)),  # cartaz, masculine
+    ("cartazinha", (2, 0)),  # carta + zinha: -a and -inha are feminine
+    ("livrozinho", (2, 0)),
+])
+def test_z_diminutive_base_stress(word, indices):
+    assert stressed_indices(word) == indices
+
+
+@pytest.mark.parametrize("word,indices", [
+    ("arrozinho", (2, 1)),    # base arroz; arro is no word
+    ("ferozinho", (2, 1)),
+    ("velozinho", (2, 1)),
+    ("algozinho", (2, 1)),
+    ("cartazinha", (2, 0)),   # base carta: a word in -a, feminine suffix
+    ("cartazinho", (2, 1)),   # base cartaz: masculine suffix
+])
+def test_z_final_base_needs_a_word_stem(word, indices):
+    assert stressed_indices(word) == indices
+
+
+@pytest.mark.parametrize("stem", "corre cante sofre disse sale rose mare ana tata gaga toto popo pre pro".split())
+def test_paroxytone_words_are_not_accented_bases(stem):
+    assert stem not in stress.ACCENTED_BASES
+
+
+@pytest.mark.parametrize("word,expected", [
+    ("cristãmente", 2),     # cris.tã.MEN.te
+    ("irmãmente", 2),
+    ("vãmente", 1),
+    ("sãmente", 1),
+    ("alemãzinha", 3),      # a.le.mã.ZI.nha
+    ("órfãzinha", 2),
+    ("bênçãozinha", 2),
+    ("mãozinha", 1),
+    ("irmãozinho", 2),
+    ("rapidamente", 3),
+    ("ràpidamente", 3),
+    ("sòmente", 1),
+    ("cafèzinho", 2),
+    ("cafezinho", 2),
+    ("cozinha", 1),
+    ("vizinho", 1),
+    ("comezinho", 2),
+    ("semente", 1),
+    ("mente", 0),
+    ("demente", 1),
+    ("clemente", 1),
+    ("veemente", 2),
+    ("aumente", 1),
+    ("órfã", 0),       # ÓR.fã
+    ("alemã", 2),
+])
+def test_unmarking_suffix_takes_primary(word, expected):
+    assert stressed_index(word) == expected
+
+
+@pytest.mark.parametrize("word,expected", [
+    ("cristãmente", (2, 1)),
+    ("rapidamente", (3, 0)),
+    ("apaticamente", (4, 1)),
+    ("invencivelmente", (4, 2)),
+    ("facilmente", (2, 0)),
+    ("felizmente", (2, 1)),
+    ("somente", (1, 0)),
+    ("vãmente", (1, 0)),
+    ("sãmente", (1, 0)),
+    ("assustadoramente", (5, 3)),
+    ("cruamente", (2, 0)),
+    ("designadamente", (4, 2)),
+    ("mal-educadamente", (5, 3)),
+    ("lentamente", (2, 0)),
+    ("órfãzinha", (2, 0)),
+    ("alemãzinha", (3, 2)),
+    ("bênçãozinha", (2, 0)),
+    ("semente", (1,)),
+    ("demente", (1,)),
+    ("clemente", (1,)),
+    ("veemente", (2,)),
+    ("dormente", (1,)),
+    ("deprimente", (2,)),
+    ("aumente", (1,)),
+    ("comente", (1,)),
+    ("alimente", (2,)),
+])
+def test_second_stress_of_mente_and_diminutives(word, expected):
+    assert stressed_indices(word) == expected

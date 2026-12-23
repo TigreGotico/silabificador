@@ -1,7 +1,7 @@
 """Accuracy regression guard for the rule-based syllabifier.
 
 The bundled gold sample (``tests/gold_sample.json``) is a deterministic draw
-from the agreement gold: words where two or more human-edited sources
+from the agreement gold: words where two or more reference sources
 (Infopédia, en.wiktionary, pt.wiktionary) give the same syllabification, and
 whose syllables concatenate back to the headword. Each entry lists every
 accepted split, dot-joined in the engine's notation. It runs offline, with no

@@ -104,3 +104,57 @@ def test_every_listed_stem_row_parses_cites_its_base_and_spells_its_stem():
             starts.add(offset)
             offset += len(unit)
         assert set(LISTED_STEMS[row["stem"]]) <= starts, row
+
+
+@pytest.mark.parametrize("word, expected", [
+    ("imbuia", "im.bui.a"),
+    ("imbuias", "im.bui.as"),
+])
+def test_an_unaccented_i_before_a_vowel_is_no_seam(word, expected):
+    assert ".".join(syllabify(word)) == expected
+
+
+@pytest.mark.parametrize("word, expected", [
+    ("imbuído", "im.bu.í.do"),
+    ("imbuía", "im.bu.í.a"),
+    ("imbuímos", "im.bu.í.mos"),
+    ("distribuidor", "dis.tri.bu.i.dor"),
+    ("destruição", "des.tru.i.ção"),
+    ("ajuizar", "a.ju.i.zar"),
+    ("ijuiense", "i.ju.i.en.se"),
+    ("trujuiana", "tru.ju.i.a.na"),
+])
+def test_a_seam_before_a_consonant_or_an_accented_i_stays_a_hiatus(word, expected):
+    assert ".".join(syllabify(word)) == expected
+
+
+@pytest.mark.parametrize("word, expected", [
+    ("afluimento", "a.flu.i.men.to"),
+    ("aluição", "a.lu.i.ção"),
+    ("influidor", "in.flu.i.dor"),
+    ("intuição", "in.tu.i.ção"),
+    ("intuitivo", "in.tu.i.ti.vo"),
+    ("puidouro", "pu.i.dou.ro"),
+    ("decaimento", "de.ca.i.men.to"),
+    ("caimento", "ca.i.men.to"),
+    ("depoimento", "de.po.i.men.to"),
+    ("saimento", "sa.i.men.to"),
+    ("esvaimento", "es.va.i.men.to"),
+])
+def test_a_deverbal_suffix_after_the_stem_vowel_is_a_hiatus(word, expected):
+    assert ".".join(syllabify(word)) == expected
+
+
+@pytest.mark.parametrize("word, expected", [
+    ("cuidado", "cui.da.do"),
+    ("fluido", "flui.do"),
+    ("cuidador", "cui.da.dor"),
+    ("doideira", "doi.dei.ra"),
+    ("traidor", "trai.dor"),
+    ("traição", "trai.ção"),
+    ("foição", "foi.ção"),
+    ("puimento", "pui.men.to"),
+    ("circuição", "cir.cui.ção"),
+])
+def test_a_root_diphthong_without_a_deverbal_suffix_stays(word, expected):
+    assert ".".join(syllabify(word)) == expected

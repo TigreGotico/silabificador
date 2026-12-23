@@ -16,8 +16,7 @@ The Portal is not gold. Its *Dicionário de divisão silábica* says that "as
 regras de divisão silábica para a criação deste dicionário foram baseadas" on
 Base XX of the 1990 Orthographic Agreement, and its data give one answer to
 every word of the same letter shape, as a rule system does. It is scored as a
-separate ``generated`` tier and is never gold on its own. The four other
-sources are edited by people, independently of each other.
+separate ``generated`` tier and is never gold on its own.
 
 A word may have more than one correct split. Cunha & Cintra accept both
 ``a-pto`` and ``ap-to``; en.wiktionary lists ``sub.li.nhar`` and
@@ -35,12 +34,12 @@ either test are discarded and counted in :attr:`GoldSet.dropped`. A dictionary
 that gives one word two splits contradicts itself, and the word is dropped; a
 Wiktionary that lists two is stating alternatives, and both are kept.
 
-Tiers, over the four human-edited sources:
+Tiers, over the four reference sources:
 
 * **agreement** -- two or more sources give the same split. The accepted set is
   every split that at least two of them give. :attr:`GoldSet.support` records
   how many sources stand behind it.
-* **infopedia-only** / **michaelis-only** / **wiktionary-only** -- one human
+* **infopedia-only** / **michaelis-only** / **wiktionary-only** -- one reference
   source holds the word.
 * **conflict** -- two or more sources hold the word and share no split. Scored
   against the union of their splits, and never called gold.
@@ -239,12 +238,12 @@ def summary(gold: GoldSet) -> List[str]:
     four = sum(1 for n in gold.support.values() if n == 4)
     lines = [f"{name:<16}{len(entries):>7} words" for name, entries in gold.sources.items()]
     lines += [
-        f"agreement       {len(gold.agreement):>7}   two or more human sources share a split "
+        f"agreement       {len(gold.agreement):>7}   two or more reference sources share a split "
         f"({three} with three, {four} with four)",
-        f"infopedia-only  {len(gold.infopedia_only):>7}   one human source",
-        f"michaelis-only  {len(gold.michaelis_only):>7}   one human source",
-        f"wiktionary-only {len(gold.wiktionary_only):>7}   one human source",
-        f"conflict        {len(gold.conflict):>7}   human sources share no split; not gold",
+        f"infopedia-only  {len(gold.infopedia_only):>7}   one reference source",
+        f"michaelis-only  {len(gold.michaelis_only):>7}   one reference source",
+        f"wiktionary-only {len(gold.wiktionary_only):>7}   one reference source",
+        f"conflict        {len(gold.conflict):>7}   reference sources share no split; not gold",
         f"generated       {len(gold.generated):>7}   Portal da Língua Portuguesa; not gold",
         "dropped         " + ", ".join(f"{n} {c}" for n, c in gold.dropped.items())
         + "   (splits that do not spell their headword or print no division,"

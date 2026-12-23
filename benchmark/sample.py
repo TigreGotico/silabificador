@@ -52,7 +52,7 @@ def main() -> None:
 
     payload = {
         "source": f"{goldlib.REPO_ID} (Infopédia), {wiktionary.ENWIKT_URL}, {wiktionary.PTWIKT_URL}",
-        "gold": "agreement: two or more human-edited sources give the same split "
+        "gold": "agreement: two or more reference sources give the same split "
                 "(join-integrity checked); every split two of them give is accepted",
         "entries": [{"word": w, "accepted": sorted(engine_notation(s) for s in entries[w])} for w in words],
     }

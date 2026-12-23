@@ -1,6 +1,6 @@
 {
  "source": "TigreGotico/portuguese-unified-pronunciation-lexicon (Infopédia), https://kaikki.org/dictionary/Portuguese/kaikki.org-dictionary-Portuguese.jsonl.gz, https://dumps.wikimedia.org/ptwiktionary/latest/ptwiktionary-latest-pages-articles.xml.bz2",
- "gold": "agreement: two or more human-edited sources give the same split (join-integrity checked); every split two of them give is accepted",
+ "gold": "agreement: two or more reference sources give the same split (join-integrity checked); every split two of them give is accepted",
  "entries": [
   {
    "word": "arietino",
